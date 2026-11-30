@@ -177,13 +177,13 @@ a,button{ -webkit-tap-highlight-color:transparent}
 .wall-background{
  position:fixed;inset:0;z-index:-2;pointer-events:none;
  background-image:url('/images/photo-1750056661679-11e45b745e31.avif');
- background-repeat:repeat;background-position:calc(50% - var(--wall-x,0px)) center;background-size:50vw auto;
- transform:translate3d(0,var(--wall-y,0px),0);
- will-change:background-position,transform;
+ background-repeat:repeat;background-position:calc(50% - var(--wall-x,0px)) var(--wall-y,0px);background-size:50vw auto;
+ transform:none;
+ will-change:background-position;
 }
 body:before{z-index:-1}
 @media(max-width:800px){.wall-background{background-size:100vw auto}}
-@media(prefers-reduced-motion:reduce){.wall-background{transform:none;will-change:auto}}
+@media(prefers-reduced-motion:reduce){.wall-background{background-position:center center;will-change:auto}}
 </style>
 </head>
 <body>
