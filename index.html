@@ -150,27 +150,27 @@ a,button{ -webkit-tap-highlight-color:transparent}
 @media(max-width:520px){.wall{gap:20px;padding:34px 8vw 50px}.poster{flex-basis:72vw;width:72vw}.poster:before{top:-5px;width:38px;height:10px}}
 
 
-/* Micro-distorsion organique des photos au survol */
-.poster-sheet img{
- transform-origin:50% 50%;
- will-change:transform,filter;
- transition:transform .75s cubic-bezier(.2,.8,.2,1),filter .65s ease;
+/* Survol fluide : le tirage se soulève, la photo se déforme très légèrement */
+.poster{transition:transform .58s cubic-bezier(.22,1,.36,1),filter .58s ease}
+.poster-sheet{
+ transition:transform .72s cubic-bezier(.22,1,.36,1),box-shadow .72s cubic-bezier(.22,1,.36,1);
 }
-@keyframes photoSubtleWarp{
- 0%{transform:scale(1) skew(0deg,0deg)}
- 22%{transform:scale(1.026) skew(-.75deg,.2deg)}
- 48%{transform:scale(1.034) skew(.55deg,-.35deg)}
- 73%{transform:scale(1.027) skew(-.3deg,.15deg)}
- 100%{transform:scale(1.02) skew(0deg,0deg)}
+.poster-sheet img{
+ display:block;
+ transform:scale(1) skew(0deg,0deg);
+ transform-origin:50% 50%;
+ clip-path:inset(0);
+ will-change:transform,filter;
+ transition:transform .8s cubic-bezier(.22,1,.36,1),filter .8s cubic-bezier(.22,1,.36,1);
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference){
  .poster:hover .poster-sheet img{
-  animation:photoSubtleWarp .9s cubic-bezier(.2,.8,.2,1) both;
+  transform:scale(1.025) skew(.18deg,-.12deg);
   filter:saturate(1.07) contrast(1.025);
  }
 }
 @media(prefers-reduced-motion:reduce){
- .poster-sheet img{animation:none!important;transform:none!important;transition:none!important}
+ .poster-sheet img{transform:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -234,8 +234,8 @@ function updateScrollEffects(){
  const progress=maxScroll>0?Math.min(1,Math.max(0,window.scrollY/maxScroll)):0;
  progressFill.style.transform="scaleX("+progress+")";
  if(!prefersReducedMotion){
-  const parallaxOffset=Math.round(window.scrollY*.10);
-  document.body.style.setProperty("--wall-y",(-parallaxOffset)+"px");
+  const parallaxOffset=window.scrollY*.28;
+  document.body.style.setProperty("--wall-y",(-parallaxOffset).toFixed(1)+"px");
  }
  scrollFrame=0;
 }
@@ -342,10 +342,14 @@ if(galleryViewport&&galleryTrack){
  galleryViewport.addEventListener("pointercancel",stopGalleryDrag);
  galleryViewport.addEventListener("lostpointercapture",stopGalleryDrag);
  galleryViewport.addEventListener("wheel",event=>{
-  if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){
-   event.preventDefault();
-   galleryViewport.scrollLeft+=event.deltaY;
-  }
+  if(Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
+  const maxScroll=galleryViewport.scrollWidth-galleryViewport.clientWidth;
+  const atStart=galleryViewport.scrollLeft<=2;
+  const atEnd=galleryViewport.scrollLeft>=maxScroll-2;
+  /* Une fois arrivé au bout, la molette reprend le défilement vertical de la page. */
+  if((event.deltaY<0&&atStart)||(event.deltaY>0&&atEnd))return;
+  event.preventDefault();
+  galleryViewport.scrollLeft+=event.deltaY;
  },{passive:false});
  galleryViewport.addEventListener("click",event=>{
   if(dragDistance>5){event.preventDefault();event.stopPropagation();dragDistance=0;}
