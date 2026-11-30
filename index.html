@@ -177,9 +177,9 @@ a,button{ -webkit-tap-highlight-color:transparent}
 .wall-background{
  position:fixed;inset:0;z-index:-2;pointer-events:none;
  background-image:url('/images/photo-1750056661679-11e45b745e31.avif');
- background-repeat:repeat;background-position:center center;background-size:50vw auto;
- transform:translate3d(var(--wall-x),var(--wall-y),0);
- will-change:transform;
+ background-repeat:repeat;background-position:calc(50% - var(--wall-x,0px)) center;background-size:50vw auto;
+ transform:translate3d(0,var(--wall-y,0px),0);
+ will-change:background-position,transform;
 }
 body:before{z-index:-1}
 @media(max-width:800px){.wall-background{background-size:100vw auto}}
@@ -370,7 +370,7 @@ if(galleryViewport&&galleryTrack){
  let curveFrame=0;
  const updateGalleryCurve=()=>{
   curveFrame=0;
-  document.body.style.setProperty("--wall-x",`${galleryViewport.scrollLeft*.35}px`);
+  document.body.style.setProperty("--wall-x",`${galleryViewport.scrollLeft}px`);
   const center=galleryViewport.getBoundingClientRect().left+galleryViewport.clientWidth/2;
   const radius=Math.max(1,galleryViewport.clientWidth*.62);
   galleryTrack.querySelectorAll(".poster").forEach(card=>{
