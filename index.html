@@ -247,7 +247,7 @@ function updateScrollEffects(){
  const progress=maxScroll>0?Math.min(1,Math.max(0,window.scrollY/maxScroll)):0;
  progressFill.style.transform="scaleX("+progress+")";
  if(!prefersReducedMotion){
-  const parallaxOffset=window.scrollY*.28;
+  const parallaxOffset=window.scrollY;
   document.body.style.setProperty("--wall-y",(-parallaxOffset).toFixed(1)+"px");
  }
  scrollFrame=0;
