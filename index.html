@@ -172,111 +172,36 @@ a,button{ -webkit-tap-highlight-color:transparent}
 @media(prefers-reduced-motion:reduce){
  .poster-sheet img{transform:none!important;transition:none!important}
 }
-/* Direction artistique : moins d'effets automatiques, plus de matière et de contenu */
-:root{--acid:#d58a70}
-body:before{
- background:linear-gradient(115deg,rgba(232,229,220,.34),rgba(195,193,184,.24));
-}
-.hero-note{max-width:290px}
-.services-grid{display:block;border-top:1px solid var(--line)}
-.service{
- display:grid;
- grid-template-columns:minmax(145px,.7fr) minmax(180px,.85fr) minmax(240px,1.35fr) minmax(130px,.65fr);
- align-items:center;
- gap:22px;
- min-height:0;
- padding:25px 12px;
- border:0;
- border-bottom:1px solid var(--line);
- background:transparent;
- transition:padding .35s cubic-bezier(.2,.8,.2,1),background .35s ease;
-}
-.service:hover{
- transform:none;
- padding-left:20px;
- background:rgba(235,232,223,.52);
- box-shadow:none;
-}
-.service h3{margin:0;font-size:clamp(20px,2.1vw,27px)}
-.service p{max-width:440px}
-.service .service-tag{margin:0;padding:0;text-align:right}
-.poster-sheet{
- transition:transform .68s cubic-bezier(.22,1,.36,1),box-shadow .68s cubic-bezier(.22,1,.36,1);
-}
-.poster:hover .poster-sheet{
- transform:perspective(1100px) translateY(-4px) rotateX(1deg);
- box-shadow:0 20px 30px -20px rgba(0,0,0,.42),0 8px 14px -8px rgba(0,0,0,.2);
-}
-.poster-sheet img{
- transition:transform .75s cubic-bezier(.22,1,.36,1),filter .75s ease;
-}
-.poster:hover .poster-sheet img{
- transform:scale(1.018);
- filter:saturate(1.035) contrast(1.015);
-}
-.gallery-note{
- font:11px 'Space Grotesk',sans-serif;
- letter-spacing:.015em;
- text-transform:none;
- color:#55544e;
-}
-.launch strong{color:var(--acid)}
-.launch .eyebrow:before{background:var(--acid)}
-.launch-btn{background:var(--acid);color:#171714}
-.js .reveal{
- opacity:0;
- transform:none;
- transition:opacity .55s ease;
-}
-.js .reveal.is-visible{opacity:1;transform:none}
-@media(max-width:900px){
- .service{
-  grid-template-columns:minmax(130px,.7fr) minmax(180px,1fr);
-  gap:12px 18px;
- }
- .service-index{grid-column:1}
- .service h3{grid-column:2;grid-row:1}
- .service p{grid-column:1/-1;max-width:620px}
- .service .service-tag{grid-column:1/-1;text-align:left;padding-top:2px}
-}
-@media(max-width:520px){
- .service{grid-template-columns:1fr auto;padding:21px 5px}
- .service-index{grid-column:1;grid-row:1}
- .service h3{grid-column:1/-1;grid-row:2}
- .service p{grid-column:1/-1;grid-row:3}
- .service .service-tag{grid-column:1/-1;grid-row:4;text-align:left}
-}
 </style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-fill" id="scrollProgressFill"></span></div>
 <header class="topbar"><a class="brand" href="#accueil">TM<i>.</i></a><nav><a href="#prestations">Prestations</a><a href="#demarche">Ma démarche</a><a class="nav-cta" href="#contact">Me contacter ↗</a></nav></header>
 <main id="accueil">
-<section class="hero"><div><div class="eyebrow">Photographe · Regard urbain · Instants réels</div><h1><span>Timéo</span><span>Massot<i style="color:var(--rust);font-style:normal">.</i></span></h1></div><div class="hero-note"><strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>Portraits, couples et événements photographiés sur le vif. Des images naturelles, sans poses forcées.</div></section>
+<section class="hero"><div><div class="eyebrow">Photographe · Regard urbain · Instants réels</div><h1><span>Timéo</span><span>Massot<i style="color:var(--rust);font-style:normal">.</i></span></h1></div><div class="hero-note"><strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>Des images vivantes, spontanées et sincères. Je photographie ce qui se passe, pas ce qu'on vous demande de jouer.</div></section>
 <section aria-label="Galerie street photography"><div class="section-head"><p class="mono">01 / Mon regard en images</p><p class="mono">Street photography · Sélection personnelle</p></div>
-<div class="gallery-viewport" id="galleryViewport" aria-label="Galerie photographique défilante"><div class="wall">
+<div class="gallery-viewport" id="galleryViewport" aria-label="Galerie défilante, faites glisser pour explorer"><div class="wall">
 <article class="poster" style="--tilt:-2.2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Architecture urbaine et lumière de fin de journée"><div class="poster-caption"><span>Lumière urbaine</span><span>01</span></div></div></article>
 <article class="poster" style="--tilt:1.8deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85" alt="Rue et circulation dans une grande ville"><div class="poster-caption"><span>Dans le mouvement</span><span>02</span></div></div></article>
 <article class="poster" style="--tilt:-1.3deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85" alt="Perspective de bâtiments et rue urbaine"><div class="poster-caption"><span>Béton & lignes</span><span>03</span></div></div></article>
 <article class="poster" style="--tilt:1.5deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=900&q=85" alt="Scène de rue avec silhouettes et architecture"><div class="poster-caption"><span>Silhouettes</span><span>04</span></div></div></article>
 <article class="poster" style="--tilt:-2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=85" alt="Rue urbaine bordée de gratte-ciel"><div class="poster-caption"><span>Heure bleue</span><span>05</span></div></div></article>
 <article class="poster" style="--tilt:2.1deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Architecture contemporaine et lignes géométriques"><div class="poster-caption"><span>Instants de ville</span><span>06</span></div></div></article>
-</div></div><p class="gallery-note">Sélection photographique · Faites défiler pour voir les images suivantes</p></section>
-<section class="intro" id="demarche"><div><div class="eyebrow">02 / Ma démarche</div><h2>Du bitume<br>à <span class="tape-highlight tape-second" data-tape>vos histoires.</span></h2></div><div class="intro-copy"><p>Je m'appelle Timéo. La photographie de rue m'a appris à observer la lumière, les gestes et les scènes qui se construisent sans prévenir. Je cherche à saisir ces instants sans les interrompre.</p><p>Je propose aujourd'hui des séances portrait et couple, ainsi que des reportages pour les soirées, anniversaires et mariages civils.</p><p>Pour une séance, je vous accompagne sans imposer de poses. Pour un événement, je reste discret afin de photographier ce qui se passe réellement.</p><div class="signature">Lumière naturelle · Discrétion · Images sur le vif</div></div></section>
-<section class="services" id="prestations"><div class="services-top"><div><div class="eyebrow">03 / Ce que je propose</div><h2>Vos moments,<br>sans mode d'emploi.</h2></div><div class="mono">Portraits · événements · cérémonies</div></div>
+</div></div><p class="gallery-note">FAITES GLISSER LES PHOTOS POUR EXPLORER LA SÉLECTION</p></section>
+<section class="intro" id="demarche"><div><div class="eyebrow">02 / Ma démarche</div><h2>Du bitume<br>à <span class="tape-highlight tape-second" data-tape>vos histoires.</span></h2></div><div class="intro-copy"><p>Je m'appelle Timéo. Depuis des heures passées à arpenter les rues, j'ai appris à observer la lumière, anticiper un geste et saisir un instant sans le figer. C'est cette passion pour les scènes spontanées qui a construit mon regard.</p><p>Aujourd'hui, j'ouvre mon objectif aux particuliers et aux événements : portraits, couples, soirées, anniversaires et mariages civils. Je débute cette activité de prestation, avec l'envie de raconter vos moments avec la même attention que je porte à la rue.</p><p>Mon approche est simple : pas de poses rigides ni de sourires forcés. Je vous guide quand il le faut, puis je laisse de la place à ce qui se passe naturellement. Vous profitez du moment ; je m'occupe d'en garder une trace sincère.</p><div class="signature">Lumière naturelle · Discrétion · Images sur le vif</div></div></section>
+<section class="services" id="prestations"><div class="services-top"><div><div class="eyebrow">03 / Ce que je propose</div><h2>Vos moments,<br>sans mode d'emploi.</h2></div><div class="mono">Trois formats pour commencer</div></div>
 <div class="services-grid">
 <article class="service"><div class="service-index">01 — PORTRAIT / COUPLE</div><h3>Séance en extérieur</h3><p>1h30 en ville, dans un lieu qui vous ressemble. Une séance détendue pour obtenir des photos naturelles, seul ou à deux.</p><div class="service-tag">Lumière naturelle · 1h30</div></article>
 <article class="service"><div class="service-index">02 — ÉVÉNEMENTS</div><h3>Soirées & anniversaires</h3><p>Un reportage discret pour garder les échanges, les rires et les petits moments que vous n'avez pas le temps de voir.</p><div class="service-tag">Reportage sur le vif</div></article>
 <article class="service"><div class="service-index">03 — MARIAGE CIVIL</div><h3>Petits comités</h3><p>Présent sans prendre toute la place, je raconte votre cérémonie et les instants partagés avec vos proches.</p><div class="service-tag">Tarif spécial lancement</div></article>
 </div></section>
-<section class="launch"><div class="launch-copy"><div class="eyebrow">Places limitées · Saison de lancement</div><h2>Tarif de lancement<br>pour vos premiers projets.</h2><p>Les <strong>5 premières réservations de la saison</strong> bénéficient d'un tarif de lancement. Décrivez votre projet pour recevoir les informations.</p></div><a class="launch-btn" href="#contact">Discuter de votre projet ↗</a><img class="launch-photo" src="/images/852679210_17970238218175007_5150743255253273492_n.webp" alt="Photographie en noir et blanc d'un arbre et d'un mur en pierre"></section>
-<section class="contact" id="contact"><div class="contact-copy"><div class="eyebrow">04 / On en parle ?</div><h2>Racontez-moi<br>votre idée.</h2><p>Indiquez le type de séance, la date et le lieu. Je vous répondrai pour confirmer les disponibilités et préciser les modalités.</p></div>
+<section class="launch"><div class="launch-copy"><div class="eyebrow">Places limitées · Saison de lancement</div><h2>Une première histoire<br>à raconter ensemble.</h2><p>Pour mes <strong>5 premiers clients de la saison</strong>, je propose des <strong>tarifs de lancement très accessibles</strong>. Le meilleur moyen de démarrer avec un projet qui vous ressemble.</p></div><a class="launch-btn" href="#contact">Discuter de votre projet ↗</a><img class="launch-photo" src="/images/852679210_17970238218175007_5150743255253273492_n.webp" alt="Photographie en noir et blanc d'un arbre et d'un mur en pierre"></section>
+<section class="contact" id="contact"><div class="contact-copy"><div class="eyebrow">04 / On en parle ?</div><h2>Racontez-moi<br>votre idée.</h2><p>Une date, une envie, une occasion à garder en mémoire. Décrivez-moi votre projet : je vous répondrai pour en discuter et vous proposer une formule adaptée.</p></div>
 <form class="contact-form" id="contactForm">
 <div class="field"><label for="name">Nom</label><input id="name" name="name" autocomplete="name" placeholder="Votre nom" required></div>
 <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></div>
 <div class="field"><label for="type">Type de projet</label><select id="type" name="type" required><option value="" selected disabled>Choisir une option</option><option>Portrait</option><option>Événement</option><option>Mariage</option><option>Autre</option></select></div>
 <div class="field"><label for="date">Date souhaitée</label><input id="date" name="date" type="date"></div>
-<div class="field full"><label for="place">Lieu du projet</label><input id="place" name="place" autocomplete="address-level2" placeholder="Ville ou lieu souhaité"></div>
 <div class="field full"><label for="message">Votre message</label><textarea id="message" name="message" placeholder="Quelques mots sur votre projet, le lieu, vos envies..." required></textarea></div>
 <div class="form-bottom"><div class="form-note">Aucune obligation : le premier échange sert à définir<br>vos envies et les possibilités.</div><button class="submit" type="submit">Envoyer ma demande ↗</button></div>
 <p class="form-status" id="formStatus" aria-live="polite"></p>
@@ -287,8 +212,10 @@ body:before{
  <div class="lightbox-layout">
   <div class="lightbox-photo-wrap"><img id="lightboxImage" alt=""><div class="lightbox-photo-caption" id="lightboxCaption"></div></div>
   <aside class="lightbox-info">
-   <div class="eyebrow">Sélection</div>
+   <div class="eyebrow">Archive photographique</div>
    <h2 id="lightboxTitle">Photographie</h2>
+   <div class="lightbox-meta"><span class="mono">VILLE</span><strong id="lightboxLocation">Non renseignée</strong></div>
+   <div class="lightbox-meta"><span class="mono">AMBIANCE</span><strong id="lightboxMood">Instant urbain</strong></div>
   </aside>
  </div>
 </dialog>
@@ -337,7 +264,13 @@ if(supportsReveal){
  tapeElements.forEach(element=>element.classList.add("is-tape-visible"));
 }
 
-/* Les inclinaisons sont définies dans le HTML : elles restent cohérentes à chaque visite. */
+/* Inclinaisons naturelles et différentes pour les six affiches */
+if(!prefersReducedMotion){
+ document.querySelectorAll(".poster").forEach((poster,index)=>{
+  const angle=(Math.random()*4-2);
+  poster.style.setProperty("--tilt",angle.toFixed(2)+"deg");
+ });
+}
 
 /* Apparitions progressives : observer initialisé avant de masquer les éléments */
 const revealSelector=".topbar .brand,.topbar nav a,.hero > *, .section-head > *, .poster,.gallery-note,.intro > *, .services-top > *, .service,.launch > *, .contact > *,footer > *";
@@ -376,12 +309,12 @@ if(supportsReveal){
 
 /* Ouverture des photos : injecte la source, le titre et la ville avant affichage */
 const photoDetails=[
- {title:"Lumière urbaine"},
- {title:"Dans le mouvement"},
- {title:"Béton & lignes"},
- {title:"Silhouettes"},
- {title:"Heure bleue"},
- {title:"Instants de ville"}
+ {title:"Lumière urbaine",city:"Ville à préciser",mood:"Lumière de fin de journée"},
+ {title:"Dans le mouvement",city:"Ville à préciser",mood:"Circulation et énergie urbaine"},
+ {title:"Béton & lignes",city:"Ville à préciser",mood:"Architecture et perspectives"},
+ {title:"Silhouettes",city:"Ville à préciser",mood:"Scène de rue"},
+ {title:"Heure bleue",city:"Ville à préciser",mood:"Ambiance citadine"},
+ {title:"Instants de ville",city:"Ville à préciser",mood:"Architecture contemporaine"}
 ];
 
 /* Navigation horizontale au glisser-déposer + courbure dynamique des affiches */
@@ -430,8 +363,8 @@ if(galleryViewport&&galleryTrack){
    const rect=card.getBoundingClientRect();
    const distance=(rect.left+rect.width/2-center)/radius;
    const amount=Math.min(1,Math.abs(distance));
-   const curveY=Math.pow(amount,1.8)*30;
-   const curveRot=Math.max(-8,Math.min(8,distance*8));
+   const curveY=Math.pow(amount,1.8)*58;
+   const curveRot=Math.max(-17,Math.min(17,distance*17));
    card.style.setProperty("--curve-y",curveY.toFixed(1)+"px");
    card.style.setProperty("--curve-rot",curveRot.toFixed(2)+"deg");
   });
@@ -452,6 +385,7 @@ function openPhotoModal(card,index){
  const details=photoDetails[index]||{};
  const caption=card.querySelector(".poster-caption span");
  const title=details.title||caption?.textContent?.trim()||image.alt||"Photographie";
+ const city=details.city||"Ville à préciser";
  const imageUrl=image.src;
  if(!imageUrl) return;
 
@@ -459,6 +393,8 @@ function openPhotoModal(card,index){
  modalImage.alt=image.alt||title;
  document.getElementById("lightboxCaption").textContent=title;
  document.getElementById("lightboxTitle").textContent=title;
+ document.getElementById("lightboxLocation").textContent=city;
+ document.getElementById("lightboxMood").textContent=details.mood||"Instant urbain";
 
  if(!photoDialog.open) photoDialog.showModal();
 }
