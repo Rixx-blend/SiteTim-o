@@ -123,6 +123,20 @@ a,button{ -webkit-tap-highlight-color:transparent}
  .lightbox-photo-wrap img{height:68vh;max-height:none}
 }
 
+
+/* Galerie courbe inspirée du carrousel circulaire, en conservant les tirages papier */
+.gallery-viewport{position:relative;width:calc(100% + 10vw);margin-left:-5vw;overflow-x:auto;overflow-y:hidden;perspective:1200px;cursor:grab;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-y;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.gallery-viewport::-webkit-scrollbar{display:none}
+.gallery-viewport.is-dragging{cursor:grabbing;user-select:none}
+.wall{display:flex;width:max-content;min-width:100%;align-items:center;gap:clamp(28px,4vw,62px);padding:56px max(8vw,calc((100vw - 1200px)/2)) 82px}
+.poster{flex:0 0 clamp(210px,23vw,300px);width:clamp(210px,23vw,300px);margin:0!important;transform:translateY(var(--curve-y,0px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt));transform-style:preserve-3d;transition:transform .28s ease-out;will-change:transform}
+.poster.reveal{transform:translateY(calc(var(--curve-y,0px) + 22px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt)) scale(.96)}
+.poster.reveal.is-visible,.poster.reveal.is-visible:hover{transform:translateY(var(--curve-y,0px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt)) scale(1)}
+.poster:hover{z-index:3}
+.gallery-note{padding:0 0 26px;letter-spacing:.08em}
+@media(max-width:800px){.gallery-viewport{width:calc(100% + 10vw);margin-left:-5vw;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}.wall{gap:26px;padding:38px 7vw 62px}.poster{flex-basis:clamp(205px,58vw,270px);width:clamp(205px,58vw,270px)}}
+@media(max-width:520px){.wall{gap:20px;padding:34px 8vw 50px}.poster{flex-basis:72vw;width:72vw}.poster:before{top:-5px;width:38px;height:10px}}
+
 </style>
 </head>
 <body>
@@ -131,14 +145,14 @@ a,button{ -webkit-tap-highlight-color:transparent}
 <main id="accueil">
 <section class="hero"><div><div class="eyebrow">Photographe · Regard urbain · Instants réels</div><h1><span>Timéo</span><span>Massot<i style="color:var(--rust);font-style:normal">.</i></span></h1></div><div class="hero-note"><strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>Des images vivantes, spontanées et sincères. Je photographie ce qui se passe, pas ce qu'on vous demande de jouer.</div></section>
 <section aria-label="Galerie street photography"><div class="section-head"><p class="mono">01 / Mon regard en images</p><p class="mono">Street photography · Sélection personnelle</p></div>
-<div class="wall">
+<div class="gallery-viewport" id="galleryViewport" aria-label="Galerie défilante, faites glisser pour explorer"><div class="wall">
 <article class="poster" style="--tilt:-2.2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Architecture urbaine et lumière de fin de journée"><div class="poster-caption"><span>Lumière urbaine</span><span>01</span></div></div></article>
 <article class="poster" style="--tilt:1.8deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85" alt="Rue et circulation dans une grande ville"><div class="poster-caption"><span>Dans le mouvement</span><span>02</span></div></div></article>
 <article class="poster" style="--tilt:-1.3deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85" alt="Perspective de bâtiments et rue urbaine"><div class="poster-caption"><span>Béton & lignes</span><span>03</span></div></div></article>
 <article class="poster" style="--tilt:1.5deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=900&q=85" alt="Scène de rue avec silhouettes et architecture"><div class="poster-caption"><span>Silhouettes</span><span>04</span></div></div></article>
 <article class="poster" style="--tilt:-2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=85" alt="Rue urbaine bordée de gratte-ciel"><div class="poster-caption"><span>Heure bleue</span><span>05</span></div></div></article>
 <article class="poster" style="--tilt:2.1deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Architecture contemporaine et lignes géométriques"><div class="poster-caption"><span>Instants de ville</span><span>06</span></div></div></article>
-</div><p class="gallery-note">UN REGARD PERSONNEL SUR LA RUE — LE POINT DE DÉPART DE MON APPROCHE PHOTOGRAPHIQUE</p></section>
+</div></div><p class="gallery-note">FAITES GLISSER LES PHOTOS POUR EXPLORER LA SÉLECTION</p></section>
 <section class="intro" id="demarche"><div><div class="eyebrow">02 / Ma démarche</div><h2>Du bitume<br>à <span class="tape-highlight tape-second" data-tape>vos histoires.</span></h2></div><div class="intro-copy"><p>Je m'appelle Timéo. Depuis des heures passées à arpenter les rues, j'ai appris à observer la lumière, anticiper un geste et saisir un instant sans le figer. C'est cette passion pour les scènes spontanées qui a construit mon regard.</p><p>Aujourd'hui, j'ouvre mon objectif aux particuliers et aux événements : portraits, couples, soirées, anniversaires et mariages civils. Je débute cette activité de prestation, avec l'envie de raconter vos moments avec la même attention que je porte à la rue.</p><p>Mon approche est simple : pas de poses rigides ni de sourires forcés. Je vous guide quand il le faut, puis je laisse de la place à ce qui se passe naturellement. Vous profitez du moment ; je m'occupe d'en garder une trace sincère.</p><div class="signature">Lumière naturelle · Discrétion · Images sur le vif</div></div></section>
 <section class="services" id="prestations"><div class="services-top"><div><div class="eyebrow">03 / Ce que je propose</div><h2>Vos moments,<br>sans mode d'emploi.</h2></div><div class="mono">Trois formats pour commencer</div></div>
 <div class="services-grid">
@@ -267,6 +281,61 @@ const photoDetails=[
  {title:"Heure bleue",city:"Ville à préciser",mood:"Ambiance citadine"},
  {title:"Instants de ville",city:"Ville à préciser",mood:"Architecture contemporaine"}
 ];
+
+/* Navigation horizontale au glisser-déposer + courbure dynamique des affiches */
+const galleryViewport=document.getElementById("galleryViewport");
+const galleryTrack=galleryViewport?.querySelector(".wall");
+if(galleryViewport&&galleryTrack){
+ let pointerStartX=0,scrollStart=0,dragging=false,dragDistance=0;
+ galleryViewport.addEventListener("pointerdown",event=>{
+  if(event.pointerType!=="mouse"||event.button!==0)return;
+  pointerStartX=event.clientX;scrollStart=galleryViewport.scrollLeft;dragDistance=0;dragging=true;
+  galleryViewport.classList.add("is-dragging");
+  galleryViewport.setPointerCapture(event.pointerId);
+ });
+ galleryViewport.addEventListener("pointermove",event=>{
+  if(!dragging)return;
+  const delta=event.clientX-pointerStartX;
+  dragDistance=Math.max(dragDistance,Math.abs(delta));
+  if(dragDistance>4)galleryViewport.scrollLeft=scrollStart-delta;
+ });
+ const stopGalleryDrag=()=>{
+  dragging=false;
+  galleryViewport.classList.remove("is-dragging");
+ };
+ galleryViewport.addEventListener("pointerup",stopGalleryDrag);
+ galleryViewport.addEventListener("pointercancel",stopGalleryDrag);
+ galleryViewport.addEventListener("lostpointercapture",stopGalleryDrag);
+ galleryViewport.addEventListener("wheel",event=>{
+  if(Math.abs(event.deltaY)>Math.abs(event.deltaX)){
+   event.preventDefault();
+   galleryViewport.scrollLeft+=event.deltaY;
+  }
+ },{passive:false});
+ galleryViewport.addEventListener("click",event=>{
+  if(dragDistance>5){event.preventDefault();event.stopPropagation();dragDistance=0;}
+ },true);
+ let curveFrame=0;
+ const updateGalleryCurve=()=>{
+  curveFrame=0;
+  const center=galleryViewport.getBoundingClientRect().left+galleryViewport.clientWidth/2;
+  const radius=Math.max(1,galleryViewport.clientWidth*.62);
+  galleryTrack.querySelectorAll(".poster").forEach(card=>{
+   const rect=card.getBoundingClientRect();
+   const distance=(rect.left+rect.width/2-center)/radius;
+   const amount=Math.min(1,Math.abs(distance));
+   const curveY=Math.pow(amount,1.8)*58;
+   const curveRot=Math.max(-17,Math.min(17,distance*17));
+   card.style.setProperty("--curve-y",curveY.toFixed(1)+"px");
+   card.style.setProperty("--curve-rot",curveRot.toFixed(2)+"deg");
+  });
+ };
+ const requestGalleryCurve=()=>{if(!curveFrame)curveFrame=requestAnimationFrame(updateGalleryCurve)};
+ galleryViewport.addEventListener("scroll",requestGalleryCurve,{passive:true});
+ window.addEventListener("resize",requestGalleryCurve);
+ requestGalleryCurve();
+}
+
 const photoDialog=document.getElementById("photoLightbox");
 const modalImage=document.getElementById("lightboxImage");
 const photoCards=[...document.querySelectorAll(".poster")];
