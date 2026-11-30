@@ -132,6 +132,7 @@ a,button{ -webkit-tap-highlight-color:transparent}
 .poster{flex:0 0 clamp(210px,23vw,300px);width:clamp(210px,23vw,300px);margin:0!important;transform:translateY(var(--curve-y,0px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt));transform-style:preserve-3d;transition:transform .28s ease-out;will-change:transform}
 .poster.reveal{transform:translateY(calc(var(--curve-y,0px) + 22px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt)) scale(.96)}
 .poster.reveal.is-visible,.poster.reveal.is-visible:hover{transform:translateY(var(--curve-y,0px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt)) scale(1)}
+.js .poster.reveal.is-visible,.js .poster.reveal.is-visible:hover{transform:translateY(var(--curve-y,0px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt)) scale(1)}
 .poster:hover{z-index:3}
 .gallery-note{padding:0 0 26px;letter-spacing:.08em}
 @media(max-width:800px){.gallery-viewport{width:calc(100% + 10vw);margin-left:-5vw;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}.wall{gap:26px;padding:38px 7vw 62px}.poster{flex-basis:clamp(205px,58vw,270px);width:clamp(205px,58vw,270px)}}
