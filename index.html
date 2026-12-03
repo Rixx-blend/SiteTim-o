@@ -1,834 +1,488 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0A0A0A">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d4d0c8">
 <meta name="description" content="Timéo Massot, photographe. Portraits, couples, événements et mariages civils. Des images naturelles, prises sur le vif.">
 <title>Timéo Massot — Photographe</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* ==========================================================================
-   Tokens
-   ========================================================================== */
-:root{
-  --bg:#0A0A0A;
-  --surface:#111111;
-  --text:#F5F5F3;
-  --muted:#888888;
-  --line:rgba(255,255,255,.1);
-  --ease-out:cubic-bezier(.22,1,.36,1);
-  --f-display:'Syne',sans-serif;
-  --f-body:'Inter',system-ui,sans-serif;
-  --f-mono:'DM Mono',monospace;
+:root{--ink:#191a17;--paper:#e9e6de;--muted:#6d6c65;--line:rgba(25,26,23,.22);--acid:#d8f36a;--rust:#a84932}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{position:relative;margin:0;color:var(--ink);font-family:'Space Grotesk',sans-serif;background:#aaa9a1;min-height:100vh;--wall-x:0px;isolation:isolate}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(232,229,220,.46),rgba(195,193,184,.38)),url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");z-index:-1}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.mono,.eyebrow{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}.topbar{height:74px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;background:rgba(222,220,211,.84);backdrop-filter:blur(14px)}.brand{font-weight:700;letter-spacing:-.08em;font-size:19px}.brand i{font-style:normal;color:var(--rust)}nav{display:flex;align-items:center;gap:34px;font-size:12px}nav a{opacity:.72;transition:opacity .2s}nav a:hover{opacity:1}.nav-cta{padding:11px 17px;border-radius:99px;background:var(--ink);color:#f4f1e9;opacity:1}main{max-width:1440px;margin:auto;padding:0 5vw 90px}
+.hero{padding:76px 0 42px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}.eyebrow{display:flex;align-items:center;gap:10px;color:#56564f}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rust)}h1{font-size:clamp(58px,11vw,154px);line-height:.77;letter-spacing:-.105em;margin:28px 0 0;font-weight:700;text-transform:uppercase}h1 span{display:block}.hero-note{max-width:230px;font-size:13px;line-height:1.6;color:#55554f;padding-bottom:8px}.hero-note strong{display:block;color:var(--ink);font-size:14px;margin-bottom:8px}.section-head{border-top:1px solid var(--line);padding:17px 0 22px;display:flex;justify-content:space-between;align-items:center}.section-head p{margin:0}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:58px 5.5%;align-items:center;padding:18px 3.5% 65px}.poster{position:relative;isolation:isolate;z-index:0;transform:rotate(var(--tilt));transition:transform .65s cubic-bezier(.2,.8,.2,1);perspective:1100px}.poster:nth-child(3n+2){margin-top:42px}.poster:nth-child(3n){margin-top:-18px}.poster:hover{z-index:3}.poster:before{display:none!important;content:"";position:absolute;top:-7px;left:50%;width:52px;height:15px;transform:translateX(-50%) rotate(-2deg);background:linear-gradient(180deg,rgba(244,239,216,.94),rgba(220,211,179,.78) 55%,rgba(198,188,157,.68));border:1px solid rgba(115,105,78,.13);box-shadow:0 1px 1px rgba(45,40,28,.2),0 2px 4px rgba(35,31,23,.16),inset 0 1px rgba(255,255,255,.48);clip-path:polygon(2% 2%,98% 0,100% 94%,1% 100%);z-index:4;pointer-events:none}.poster-sheet{position:relative;z-index:1;padding:9px 9px 10px;background:#f1eee6;border:1px solid rgba(50,46,37,.12);box-shadow:0 12px 25px #1d1c183d,0 3px 6px #1d1c182b;transform-origin:50% 0;transform:perspective(1100px) rotateX(0deg) rotateY(0deg);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s cubic-bezier(.2,.8,.2,1);will-change:transform,box-shadow;backface-visibility:hidden}.poster:hover .poster-sheet{transform:perspective(1100px) rotateX(2.8deg) rotateY(.35deg);box-shadow:0 30px 38px -22px rgba(0,0,0,.52),0 12px 18px -8px rgba(0,0,0,.24),0 3px 6px #1d1c182b}.poster img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:saturate(.88);transition:filter .5s}.poster:hover img{filter:saturate(1)}.poster-caption{display:flex;justify-content:space-between;padding:10px 1px 0;font:9px 'DM Mono',monospace;text-transform:uppercase;color:#5d5c56;letter-spacing:.06em}.gallery-note{font:10px 'DM Mono',monospace;text-align:center;color:#68675f;padding:0 0 15px}
+.intro{border-top:1px solid var(--line);padding:78px 0 160px;display:grid;grid-template-columns:1fr 1.05fr;gap:10%;align-items:start}.intro h2,.services h2,.contact h2{font-size:clamp(42px,6vw,78px);letter-spacing:-.085em;line-height:.9;margin:18px 0 0}.intro-copy{max-width:560px;font-size:16px;line-height:1.75}.intro-copy p{margin:0 0 19px}.intro-copy .signature{font:10px 'DM Mono',monospace;color:#66655e;text-transform:uppercase;letter-spacing:.08em;margin-top:27px}
+.services{border-top:1px solid var(--line);padding:70px 0 80px}.services-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}.services-top h2{margin-top:18px}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.service{border:1px solid var(--line);background:rgba(235,232,223,.68);padding:27px 25px 29px;min-height:260px;display:flex;flex-direction:column;transition:transform .3s,background .3s,box-shadow .3s}.service:hover{transform:translateY(-7px);background:#eeebe3;box-shadow:0 16px 30px #29271b18}.service-index{font:10px 'DM Mono',monospace;color:#77766f}.service h3{font-size:25px;line-height:1.04;letter-spacing:-.06em;margin:39px 0 13px}.service p{font-size:13px;line-height:1.6;color:#626159;margin:0}.service .service-tag{margin-top:auto;padding-top:25px;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--rust)}
+.launch{margin:0 0 82px;background:#111;color:#f2efe7;padding:40px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(220px,.92fr);grid-template-rows:auto auto;align-items:start;column-gap:24px;row-gap:24px;min-height:330px;position:relative;overflow:hidden}.launch:after{content:none!important}.launch-photo{position:absolute;z-index:0;top:-40px;right:-40px;width:calc(46% + 40px);height:calc(100% + 80px);min-height:0;max-height:none;object-fit:cover;object-position:right center;display:block;filter:grayscale(1) contrast(1.04);opacity:.96;transform:none;-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.08) 24%,rgba(0,0,0,.65) 54%,#000 76%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.08) 24%,rgba(0,0,0,.65) 54%,#000 76%)}.launch-copy{position:relative;z-index:2;grid-column:1;grid-row:1;max-width:640px}.launch .eyebrow{color:#c6c4ba}.launch .eyebrow:before{background:var(--acid)}.launch h2{font-size:clamp(30px,4.4vw,55px);letter-spacing:-.075em;line-height:.96;margin:18px 0 10px}.launch p{font-size:13px;line-height:1.6;color:#c4c2b9;margin:0;max-width:560px}.launch strong{color:var(--acid)}.launch-btn{position:relative;z-index:2;grid-column:1;grid-row:2;justify-self:start;align-self:start;padding:15px 20px;background:var(--acid);color:var(--ink);font-size:12px;font-weight:700;transition:transform .2s}.launch-btn:hover{transform:translateY(-3px)}
+.contact{border-top:1px solid var(--line);padding:75px 0 20px;display:grid;grid-template-columns:.9fr 1.1fr;gap:10%}.contact-copy p{font-size:14px;line-height:1.7;color:#5d5c55;max-width:340px;margin-top:25px}.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:17px}.field{display:flex;flex-direction:column;gap:8px}.field.full{grid-column:1/-1}.field label{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#5d5c55}.field input,.field select,.field textarea{width:100%;border:0;border-bottom:1px solid #77766c;background:transparent;padding:11px 0;color:var(--ink);outline:none;border-radius:0;font-size:14px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rust);box-shadow:0 1px var(--rust)}.field textarea{min-height:100px;resize:vertical}.field select{appearance:none}.form-bottom{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:15px}.form-note{font:9px 'DM Mono',monospace;color:#74736b;line-height:1.5}.submit{border:0;background:var(--ink);color:white;padding:15px 22px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transition:background .2s,transform .2s}.submit:hover{background:var(--rust);transform:translateY(-2px)}.form-status{grid-column:1/-1;font-size:12px;line-height:1.5;color:#46542a;min-height:18px;padding:0;transition:all .3s}.form-status.success{padding:14px 16px;background:rgba(216,243,106,.28);border-left:2px solid #71852b;color:#35421a}.form-status.error{color:#8b3328}
+footer{border-top:1px solid var(--line);padding:22px 5vw;display:flex;justify-content:space-between;font:10px 'DM Mono',monospace;color:#55554f}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:56px}.hero-note{max-width:360px}.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 7%;padding:12px 1% 55px}.poster:nth-child(n){margin-top:0}.poster:nth-child(4n+2){margin-top:25px}.poster:hover{transform:rotate(var(--tilt))}.intro,.contact{grid-template-columns:1fr;gap:30px}.services-grid{grid-template-columns:1fr}.service{min-height:220px}.service h3{margin-top:28px}.launch{padding:30px;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:22px;min-height:340px}.launch-copy{grid-column:1;grid-row:1;max-width:72%}.launch-btn{grid-column:1;grid-row:2}.launch-photo{top:-30px;right:-30px;width:calc(53% + 30px);height:calc(100% + 60px);min-height:0;max-height:none;object-position:right center;opacity:.82;transform:none}.contact{padding-top:55px}}
+@media(max-width:520px){.topbar{height:64px;padding:0 5vw}.brand{font-size:16px}nav{gap:13px}nav a{font-size:10px}.nav-cta{padding:9px 11px}.hero{padding:47px 0 32px}h1{font-size:clamp(49px,14vw,76px)}.hero-note{font-size:12px}.wall{gap:25px 5%;padding-bottom:42px}.poster{padding:6px 6px 8px}.poster:before{top:-5px;width:38px;height:10px}.poster-caption{font-size:7px}.section-head{font-size:10px}.intro{padding:52px 0 110px}.intro-copy{font-size:14px}.services{padding:52px 0}.services-top{align-items:flex-start;flex-direction:column;gap:12px}.service{padding:22px;min-height:205px}.service h3{font-size:23px}.launch{margin-bottom:55px;padding:25px 22px;min-height:360px}.launch-copy{max-width:88%}.launch-photo{top:-25px;right:-22px;width:calc(58% + 22px);height:calc(100% + 50px);object-position:right center;opacity:.56;transform:none}.launch-btn{width:auto;text-align:center}.contact{padding-top:52px}.contact-form{grid-template-columns:1fr}.field.full,.form-bottom,.form-status{grid-column:1}.form-bottom{align-items:flex-start;flex-direction:column}.submit{width:100%}footer{padding:18px 5vw;font-size:8px;gap:10px;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Grand rectangle beige : de la section démarche jusqu'au bas du site */
+main{position:relative;isolation:isolate}
+main:after{
+ content:"";
+ position:absolute;
+ z-index:-1;
+ top:var(--paper-start,0px);
+ bottom:-110px;
+ left:calc((100vw - 100%)/-2);
+ width:100vw;
+ background:#e9e6de;
+ pointer-events:none;
 }
 
-/* ==========================================================================
-   Base
-   ========================================================================== */
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--bg)}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{
-  position:relative;margin:0;min-height:100vh;
-  background:var(--bg);color:var(--text);
-  font-family:var(--f-body);font-weight:300;font-size:16px;line-height:1.7;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+/* Animations discrètes : entrée, apparition au scroll et micro-interactions */
+html{scroll-behavior:smooth}
+body{background-size:50vw auto;background-position:calc(50% + var(--wall-x,0px)) center;background-repeat:repeat;background-attachment:fixed;animation:none;transition:background-color 1.15s cubic-bezier(.22,.61,.36,1)}
+.hero .eyebrow{animation:softIn .8s .08s both}
+.hero h1{animation:softIn 1s .18s both}
+.hero-note{animation:softIn .9s .38s both}
+@keyframes softIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.js .reveal{opacity:0;transform:translateY(20px) scale(.975);transition:opacity .9s ease,transform 1s cubic-bezier(.16,1,.3,1)}
+.js .reveal.is-visible{opacity:1;transform:translateY(0) scale(1)}
+.js .poster.reveal{transform:translateY(22px) scale(.96) rotate(var(--tilt))}
+.js .poster.reveal.is-visible,.js .poster.reveal.is-visible:hover{transform:scale(1) rotate(var(--tilt))}
+.poster{transition:transform .65s cubic-bezier(.2,.8,.2,1),box-shadow .65s,filter .5s}
+.poster img{transition:filter .7s}
+/* Le zoom ne doit jamais recouvrir le passe-partout blanc du tirage. */
+.poster:hover img{transform:none}
+.service{transition:transform .5s cubic-bezier(.2,.8,.2,1),background .4s,box-shadow .5s}
+.service:hover{transform:translateY(-5px) scale(1.015)}
+a,button{ -webkit-tap-highlight-color:transparent}
+.nav-cta,.launch-btn,.submit{transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 7px 18px #191a1724}
+.launch-btn:hover,.submit:hover{transform:translateY(-3px)}
+.field input,.field select,.field textarea{transition:border-color .3s,box-shadow .3s}
+.topbar{transition:background .35s,box-shadow .35s}
+.topbar:has(+ main) {box-shadow:0 2px 18px #191a1708}
+@media(max-width:800px){body{background-size:100vw auto;background-position:calc(50% + var(--wall-x,0px)) var(--wall-y);background-repeat:repeat;background-attachment:scroll;animation:none}}
+@media(prefers-reduced-motion:reduce){
+ body{animation:none!important}
+ .hero .eyebrow,.hero h1,.hero-note{animation:none!important}
+ .js .reveal,.js .reveal.is-visible{opacity:1;transform:none;transition:none}
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
-/* Grain discret, plus une texture de mur très atténuée */
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
-}
-a{color:inherit;text-decoration:none}
-button,input,select,textarea{font:inherit;color:inherit}
-img{display:block;max-width:100%}
-::selection{background:var(--text);color:var(--bg)}
-:focus-visible{outline:1px solid var(--text);outline-offset:4px}
 
-.mono,.eyebrow{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;font-weight:400}
-.eyebrow{display:flex;align-items:center;gap:10px;color:var(--muted)}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--text)}
+/* Visionneuse photo */
+.photo-lightbox{width:min(1440px,94vw);max-width:none;max-height:92vh;padding:clamp(16px,2.4vw,34px);border:1px solid #ffffff50;background:#e9e6de;color:var(--ink);box-shadow:0 30px 100px #0008;overflow:auto}
+.photo-lightbox[open]{display:block}
+.lightbox-layout{grid-template-columns:minmax(0,1.7fr) minmax(220px,.55fr);gap:clamp(18px,3vw,42px)}
+.lightbox-photo-wrap{padding:12px}
+.lightbox-photo-wrap img{display:block;width:100%;height:min(78vh,1000px);max-height:none;aspect-ratio:auto;object-fit:contain;background:#d7d4cb}
+.poster,.poster img{cursor:zoom-in;pointer-events:auto}
+.photo-lightbox::backdrop{background:#171814c9;backdrop-filter:blur(8px)}
+.lightbox-close{position:sticky;float:right;top:0;z-index:2;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:#e9e6de;font-size:25px;line-height:1;cursor:pointer}
+.lightbox-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr);gap:34px;align-items:start}
+.lightbox-photo-wrap{padding:14px;background:#f7f5ee;box-shadow:0 12px 35px #191a1728;transform:rotate(-.5deg)}
+.lightbox-photo-wrap img{display:block;width:100%;height:min(78vh,1000px);max-height:none;aspect-ratio:auto;object-fit:contain;background:#d7d4cb}
+.lightbox-photo-caption{padding:13px 2px 2px;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#66655e}
+.lightbox-info{padding:40px 0 0}
+.lightbox-info h2{font-size:clamp(34px,4vw,54px);line-height:.95;letter-spacing:-.08em;margin:22px 0 32px}
+.lightbox-meta{display:flex;flex-direction:column;gap:7px;padding:15px 0;border-top:1px solid var(--line)}
+.lightbox-meta strong{font-size:14px;font-weight:500}
+.poster{cursor:zoom-in}
+@media(max-width:760px){.photo-lightbox{width:96vw;max-height:94vh;padding:14px}.lightbox-layout{grid-template-columns:1fr;gap:14px}.lightbox-info{padding:8px 0 0}.lightbox-info h2{margin:14px 0 20px}.lightbox-photo-wrap img{width:100%;height:68vh;max-height:none}}
 
-h1,h2,h3{font-family:var(--f-display);font-weight:700;margin:0;letter-spacing:-.04em;line-height:.92}
 
-/* Lignes masquées pour l'apparition titre par titre */
-.ln{display:block;overflow:hidden;padding:.12em .08em;margin:-.12em -.08em}
-.ln-in{display:block}
+/* Barre de progression de lecture */
+.scroll-progress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:1001;background:rgba(25,26,23,.08);pointer-events:none}
+.scroll-progress-fill{display:block;width:100%;height:100%;background:var(--rust);transform:scaleX(0);transform-origin:left center;will-change:transform}
 
-/* Lien avec soulignement animé */
-.u{position:relative;display:inline-block}
-.u::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .6s var(--ease-out)}
-.u:hover::after,.u:focus-visible::after{transform:scaleX(1);transform-origin:left center}
-.arrow{display:inline-block;transition:transform .5s var(--ease-out)}
-.u:hover .arrow,.btn:hover .arrow{transform:translate(3px,-3px)}
-
-/* Papier découpé : bandes blanches, texte noir */
+/* Bandes de papier découpé : limitées aux deux expressions choisies */
 .tape-highlight{
-  display:inline-block;padding:4px 14px;background:var(--text);color:var(--bg);
-  font-family:var(--f-display);font-weight:600;line-height:1.12;
-  transform-origin:center;
-  clip-path:polygon(1% 0%,99% 2%,100% 98%,0% 100%);
+ display:inline-block;
+ padding:4px 14px;
+ background:#111111;
+ color:#FFFFFF;
+ font-family:Georgia,'Times New Roman',serif;
+ font-weight:400!important;
+ line-height:1.12;
+ white-space:normal;
+ transform-origin:center;
+ clip-path:polygon(1% 0%,99% 2%,100% 98%,0% 100%);
 }
 .tape-first{transform:rotate(-1.5deg)}
 .tape-second{transform:rotate(1.2deg)}
-@keyframes tapeReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:polygon(1% 0%,99% 2%,100% 98%,0% 100%)}}
-.tape-highlight.is-tape-visible{animation:tapeReveal .7s var(--ease-out) both}
-
-/* ==========================================================================
-   Curseur personnalisé (pointeur fin uniquement)
-   ========================================================================== */
-.cursor{
-  position:fixed;left:0;top:0;z-index:2000;pointer-events:none;
-  width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;
-  background:var(--text);color:var(--bg);
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  transition:width .45s var(--ease-out),height .45s var(--ease-out),margin .45s var(--ease-out);
-  opacity:0;
+/* Les bandes restent visibles même si JavaScript ou l'observer est indisponible. */
+/* Animation des bandes au scroll : dévoilement gauche vers droite. */
+@keyframes tapeReveal{
+ from{clip-path:inset(0 100% 0 0)}
+ to{clip-path:polygon(1% 0%,99% 2%,100% 98%,0% 100%)}
 }
-.cursor span{opacity:0;transition:opacity .25s}
-.cursor.is-visible{opacity:1}
-.cursor.is-view{width:84px;height:84px;margin:-42px 0 0 -42px}
-.cursor.is-view span{opacity:1}
-.has-cursor, .has-cursor *{cursor:none!important}
-
-/* Barre de progression */
-.scroll-progress{position:fixed;top:0;left:0;width:100%;height:2px;z-index:1001;background:rgba(255,255,255,.06);pointer-events:none}
-.scroll-progress-fill{display:block;width:100%;height:100%;background:var(--text);transform:scaleX(0);transform-origin:left center}
-
-/* ==========================================================================
-   Barre de navigation
-   ========================================================================== */
-.topbar{
-  position:sticky;top:0;z-index:50;height:74px;padding:0 5vw;
-  display:flex;align-items:center;justify-content:space-between;
-  border-bottom:1px solid var(--line);
-  background:rgba(10,10,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-}
-.brand{font-family:var(--f-display);font-weight:800;font-size:19px;letter-spacing:-.04em}
-.brand i{font-style:normal;color:var(--muted)}
-nav{display:flex;align-items:center;gap:34px;font-size:12px;letter-spacing:.02em}
-nav a{color:var(--muted);transition:color .3s}
-nav a:hover{color:var(--text)}
-.nav-cta{
-  padding:11px 17px;border-radius:99px;border:1px solid var(--line);
-  color:var(--text)!important;transition:background .4s var(--ease-out),color .4s var(--ease-out),border-color .4s;
-}
-.nav-cta:hover{background:var(--text);color:var(--bg)!important;border-color:var(--text)}
-
-main{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:0 5vw 90px}
-
-/* ==========================================================================
-   Hero plein écran
-   ========================================================================== */
-.hero{
-  position:relative;height:100vh;min-height:620px;
-  margin:0 -5vw;padding:0 5vw 48px;
-  display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px;
-  overflow:hidden;
-}
-.hero-bg{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hero-bg img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;filter:grayscale(.35) contrast(1.05) brightness(.5)}
-.hero-bg::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(10,10,10,.25) 0%,rgba(10,10,10,0) 35%,rgba(10,10,10,.85) 100%);
-}
-.hero .eyebrow{position:absolute;top:118px;left:5vw}
-.hero h1{
-  font-size:clamp(64px,13.5vw,220px);line-height:.84;letter-spacing:-.06em;text-transform:none;
-  font-weight:800;
-}
-.hero h1 .ln{padding-bottom:.08em}
-.hero h1 i{font-style:normal;color:var(--muted)}
-.hero-note{max-width:260px;font-size:13px;line-height:1.7;color:#b5b5b0;padding-bottom:12px}
-.hero-note strong{display:block;color:var(--text);font-weight:500;font-size:14px;margin-bottom:12px}
-
-/* ==========================================================================
-   Sections : en-tête commun
-   ========================================================================== */
-.section-head{border-top:1px solid var(--line);padding:18px 0 22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.section-head p{margin:0;color:var(--muted)}
-
-/* ==========================================================================
-   Galerie : piste horizontale pilotée par le scroll (desktop)
-   ========================================================================== */
-.gallery{position:relative;margin:0 -5vw}
-.gallery-pin{position:relative;height:100vh;min-height:560px;display:flex;flex-direction:column;justify-content:center;padding:0 5vw;overflow:hidden}
-.gallery-pin .section-head{position:absolute;top:0;left:5vw;right:5vw}
-.gallery-viewport{position:relative;overflow:visible}
-.wall{display:flex;width:max-content;align-items:center;gap:clamp(28px,4vw,64px);padding:40px 6vw 90px;will-change:transform}
-.poster{position:relative;flex:0 0 clamp(230px,24vw,330px);width:clamp(230px,24vw,330px);cursor:zoom-in;outline:none}
-.poster-frame{position:relative;overflow:hidden;background:#161616;border:1px solid var(--line);transition:border-color .6s var(--ease-out),transform .8s var(--ease-out)}
-.poster:hover .poster-frame,.poster:focus-visible .poster-frame{border-color:rgba(255,255,255,.35);transform:translateY(-6px)}
-.poster img{width:112%;max-width:none;height:auto;aspect-ratio:4/5;object-fit:cover;margin-left:-6%;filter:grayscale(.6) contrast(1.02);transition:filter 1s var(--ease-out),transform 1.2s var(--ease-out)}
-.poster:hover img{filter:grayscale(0) contrast(1.04);transform:scale(1.03)}
-.poster-caption{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0;font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
-.gallery-note{font-family:var(--f-mono);font-size:10px;text-align:center;letter-spacing:.12em;color:var(--muted);margin:0;padding:24px 0 0}
-
-/* ==========================================================================
-   Démarche : grille asymétrique + photo N&B parallaxe
-   ========================================================================== */
-.intro{
-  border-top:1px solid var(--line);padding:120px 0 160px;
-  display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8vw;align-items:start;
-}
-.intro-media{position:sticky;top:110px;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
-.intro-media img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
-.intro-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(10,10,10,.6));pointer-events:none}
-.intro-right{padding-top:14px}
-.intro h2,.services h2,.contact h2,.launch h2{font-size:clamp(46px,6.4vw,104px);letter-spacing:-.05em;line-height:.92;margin:22px 0 0}
-.intro-copy{max-width:600px;margin-top:56px;font-size:17px;line-height:1.8;color:#c9c9c4}
-.intro-copy p{margin:0 0 22px}
-.intro-copy .signature{font-family:var(--f-mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:34px;padding-top:20px;border-top:1px solid var(--line)}
-
-/* ==========================================================================
-   Prestations
-   ========================================================================== */
-.services{border-top:1px solid var(--line);padding:110px 0 120px}
-.services-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px;flex-wrap:wrap}
-.services-top .mono{color:var(--muted)}
-.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.service{
-  position:relative;display:flex;flex-direction:column;min-height:330px;padding:32px 30px 34px;
-  border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:transparent;transition:background .6s var(--ease-out);overflow:hidden;
-}
-.service::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent 70%);opacity:0;transition:opacity .6s var(--ease-out)}
-.service:hover{background:#0f0f0f}
-.service:hover::before{opacity:1}
-.service-index{font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
-.service h3{font-size:clamp(26px,2.4vw,34px);line-height:1;letter-spacing:-.04em;margin:58px 0 16px}
-.service p{font-size:14px;line-height:1.7;color:#a8a8a3;margin:0}
-.service .service-tag{margin-top:auto;padding-top:30px;font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--text)}
-
-/* ==========================================================================
-   Bloc lancement
-   ========================================================================== */
-.launch{position:relative;overflow:hidden;margin:0 0 120px;background:var(--surface);border:1px solid var(--line);padding:56px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);column-gap:24px;row-gap:28px;min-height:420px}
-.launch-photo{position:absolute;z-index:0;top:-40px;right:-40px;width:calc(48% + 40px);height:calc(100% + 80px);object-fit:cover;object-position:right center;filter:grayscale(1) contrast(1.05);opacity:.75;-webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.1) 26%,rgba(0,0,0,.7) 58%,#000 80%);mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.1) 26%,rgba(0,0,0,.7) 58%,#000 80%)}
-.launch-copy{position:relative;z-index:2;grid-column:1;grid-row:1;max-width:620px}
-.launch .eyebrow{color:var(--muted)}
-.launch h2{font-size:clamp(34px,4.4vw,62px);margin:22px 0 22px}
-.launch p{font-size:15px;line-height:1.75;color:#c4c4bf;margin:0;max-width:560px}
-.launch strong{color:var(--text);font-weight:500;border-bottom:1px solid var(--text)}
-.launch-btn{
-  position:relative;z-index:2;grid-column:1;grid-row:2;justify-self:start;align-self:start;
-  display:inline-flex;align-items:center;gap:10px;padding:16px 24px;
-  background:var(--text);color:var(--bg);font-size:12px;font-weight:500;letter-spacing:.04em;
-  transition:transform .5s var(--ease-out),background .4s;
-}
-.launch-btn:hover{transform:translateY(-3px);background:#fff}
-
-/* ==========================================================================
-   Contact
-   ========================================================================== */
-.contact{border-top:1px solid var(--line);padding:110px 0 40px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:9vw;align-items:start}
-.contact-copy p{font-size:15px;line-height:1.75;color:#a8a8a3;max-width:380px;margin-top:30px}
-.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:34px 28px}
-.field{position:relative;display:flex;flex-direction:column;gap:10px}
-.field.full{grid-column:1/-1}
-.field label{font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.field input,.field select,.field textarea{
-  width:100%;border:0;border-bottom:1px solid #3a3a3a;border-radius:0;background:transparent;
-  padding:12px 0;color:var(--text);font-size:15px;font-weight:300;outline:none;
-  transition:border-color .5s var(--ease-out),box-shadow .5s var(--ease-out);
-}
-.field input::placeholder,.field textarea::placeholder{color:#555}
-.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--text);box-shadow:0 1px 14px rgba(255,255,255,.22)}
-.field select{appearance:none;-webkit-appearance:none;cursor:pointer}
-.field select option{background:var(--surface);color:var(--text)}
-.field textarea{min-height:110px;resize:vertical}
-.form-bottom{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.form-note{font-family:var(--f-mono);font-size:10px;color:var(--muted);line-height:1.6}
-.submit{
-  border:1px solid var(--text);background:transparent;color:var(--text);padding:16px 26px;
-  font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.12em;cursor:pointer;
-  transition:background .5s var(--ease-out),color .5s var(--ease-out),transform .5s var(--ease-out);
-}
-.submit:hover{background:var(--text);color:var(--bg);transform:translateY(-2px)}
-.submit:disabled{opacity:.5;cursor:wait}
-.form-status{grid-column:1/-1;font-size:13px;line-height:1.6;color:var(--muted);min-height:18px;margin:0;transition:all .4s var(--ease-out)}
-.form-status.success{padding:16px 18px;background:rgba(255,255,255,.06);border-left:2px solid var(--text);color:var(--text)}
-.form-status.error{color:#e8a598}
-
-footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:24px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
-footer a:hover{color:var(--text)}
-
-/* ==========================================================================
-   Visionneuse
-   ========================================================================== */
-.photo-lightbox{
-  width:min(1440px,94vw);max-width:none;max-height:92vh;padding:0;
-  border:1px solid var(--line);background:var(--surface);color:var(--text);
-  box-shadow:0 40px 120px rgba(0,0,0,.7);overflow:hidden;
-}
-.photo-lightbox[open]{display:block;animation:lbIn .55s var(--ease-out) both}
-@keyframes lbIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
-.photo-lightbox::backdrop{background:rgba(5,5,5,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.lightbox-layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,.55fr);gap:0;max-height:92vh}
-.lightbox-photo-wrap{position:relative;padding:clamp(16px,2.4vw,34px);background:#0d0d0d;display:flex;flex-direction:column;min-height:0}
-.lightbox-photo-wrap img{width:100%;height:min(74vh,980px);object-fit:contain;background:#080808}
-.lightbox-photo-caption{padding:14px 2px 0;font-family:var(--f-mono);font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.lightbox-info{padding:clamp(28px,3vw,44px);border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:auto}
-.lightbox-info h2{font-size:clamp(34px,3.6vw,52px);line-height:.95;letter-spacing:-.05em;margin:22px 0 30px}
-.lightbox-meta{display:flex;flex-direction:column;gap:6px;padding:16px 0;border-top:1px solid var(--line)}
-.lightbox-meta .mono{color:var(--muted)}
-.lightbox-meta strong{font-size:15px;font-weight:400}
-.lightbox-controls{margin-top:auto;padding-top:28px;display:flex;gap:10px;align-items:center}
-.lb-btn{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;font-size:18px;line-height:1;cursor:pointer;transition:background .4s,color .4s,border-color .4s}
-.lb-btn:hover{background:var(--text);color:var(--bg);border-color:var(--text)}
-.lb-count{margin-left:auto;font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;color:var(--muted)}
-.lightbox-close{position:absolute;top:14px;right:14px;z-index:3;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--text);font-size:22px;line-height:1;cursor:pointer;transition:background .4s,color .4s}
-.lightbox-close:hover{background:var(--text);color:var(--bg)}
-
-/* ==========================================================================
-   Responsive
-   ========================================================================== */
-@media(min-width:801px){
-  .gallery-viewport{overflow:hidden}
-}
-@media(max-width:800px){
-  .hero{height:auto;min-height:100vh;grid-template-columns:1fr;padding-top:120px;padding-bottom:40px}
-  .hero .eyebrow{top:96px}
-  .hero-note{max-width:360px}
-  .gallery{margin:0 -5vw}
-  .gallery-pin{height:auto;min-height:0;display:block;padding:0;overflow:visible}
-  .gallery-pin .section-head{position:static;padding:18px 5vw 22px}
-  .gallery-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
-  .gallery-viewport::-webkit-scrollbar{display:none}
-  .wall{gap:22px;padding:24px 8vw 56px}
-  .poster{flex-basis:72vw;width:72vw;scroll-snap-align:center}
-  .intro{grid-template-columns:1fr;gap:48px;padding:80px 0 110px}
-  .intro-media{position:relative;top:0;aspect-ratio:4/3}
-  .intro-copy{margin-top:36px}
-  .services-grid{grid-template-columns:1fr}
-  .service{min-height:240px}
-  .launch{grid-template-columns:minmax(0,1fr);padding:36px 28px;min-height:0;gap:24px}
-  .launch-copy{max-width:78%}
-  .launch-photo{top:-30px;right:-30px;width:calc(55% + 30px);height:calc(100% + 60px);opacity:.5}
-  .launch-btn{grid-row:2}
-  .contact{grid-template-columns:1fr;gap:40px;padding-top:80px}
-}
-@media(max-width:520px){
-  .topbar{height:64px}
-  .brand{font-size:16px}
-  nav{gap:13px}
-  nav a{font-size:10px}
-  .nav-cta{padding:9px 11px}
-  .hero h1{font-size:clamp(56px,17vw,96px)}
-  .hero-note{font-size:12px}
-  .contact-form{grid-template-columns:1fr;gap:28px}
-  .field.full,.form-bottom,.form-status{grid-column:1}
-  .form-bottom{flex-direction:column;align-items:flex-start}
-  .submit{width:100%}
-  .launch-copy{max-width:92%}
-  footer{font-size:8px}
-  .cursor{display:none}
+.tape-highlight.is-tape-visible{
+ animation:tapeReveal .6s cubic-bezier(.16,1,.3,1) both;
 }
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
-  .cursor{display:none}
+ .tape-highlight.is-tape-visible{animation:none;clip-path:polygon(1% 0%,99% 2%,100% 98%,0% 100%)}
 }
+
+
+/* Visionneuse : image dominante et taille maximale, sans rogner la photo */
+.photo-lightbox{width:min(1440px,94vw);max-height:94vh}
+.lightbox-layout{grid-template-columns:minmax(0,1.7fr) minmax(220px,.55fr)}
+.lightbox-photo-wrap img{width:100%;height:min(78vh,1000px);max-height:none;aspect-ratio:auto;object-fit:contain}
+.poster,.poster img{cursor:zoom-in;pointer-events:auto}
+@media(max-width:760px){
+ .photo-lightbox{width:96vw;max-height:94vh;padding:14px}
+ .lightbox-layout{grid-template-columns:1fr;gap:14px}
+ .lightbox-photo-wrap img{height:68vh;max-height:none}
+}
+
+
+/* Galerie courbe inspirée du carrousel circulaire, en conservant les tirages papier */
+.gallery-viewport{position:relative;width:calc(100% + 10vw);margin-left:-5vw;overflow-x:auto;overflow-y:hidden;perspective:1200px;cursor:grab;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-y;mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}
+.gallery-viewport::-webkit-scrollbar{display:none}
+.gallery-viewport.is-dragging{cursor:grabbing;user-select:none}
+.wall{display:flex;width:max-content;min-width:100%;align-items:center;gap:clamp(28px,4vw,62px);padding:56px max(8vw,calc((100vw - 1200px)/2)) 82px}
+.poster{flex:0 0 clamp(210px,23vw,300px);width:clamp(210px,23vw,300px);margin:0!important;transform:translateY(var(--curve-y,0px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt));transform-style:preserve-3d;transition:transform .28s ease-out;will-change:transform}
+.poster.reveal{transform:translateY(calc(var(--curve-y,0px) + 22px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt)) scale(.96)}
+.poster.reveal.is-visible,.poster.reveal.is-visible:hover{transform:translateY(var(--curve-y,0px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt)) scale(1)}
+.js .poster.reveal.is-visible,.js .poster.reveal.is-visible:hover{transform:translateY(var(--curve-y,0px)) rotateY(var(--curve-rot,0deg)) rotate(var(--tilt)) scale(1)}
+.poster:hover{z-index:3}
+.gallery-note{padding:0 0 26px;letter-spacing:.08em}
+@media(max-width:800px){.gallery-viewport{width:calc(100% + 10vw);margin-left:-5vw;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent)}.wall{gap:26px;padding:38px 7vw 62px}.poster{flex-basis:clamp(205px,58vw,270px);width:clamp(205px,58vw,270px)}}
+@media(max-width:520px){.wall{gap:20px;padding:34px 8vw 50px}.poster{flex-basis:72vw;width:72vw}.poster:before{top:-5px;width:38px;height:10px}}
+
+
+/* Survol fluide : le tirage se soulève, la photo se déforme très légèrement */
+.poster{transition:transform .58s cubic-bezier(.22,1,.36,1),filter .58s ease}
+.poster-sheet{
+ transition:transform .72s cubic-bezier(.22,1,.36,1),box-shadow .72s cubic-bezier(.22,1,.36,1);
+}
+.poster-sheet img{
+ display:block;
+ transform:scale(1) skew(0deg,0deg);
+ transform-origin:50% 50%;
+ clip-path:inset(0);
+ will-change:transform,filter;
+ transition:transform .8s cubic-bezier(.22,1,.36,1),filter .8s cubic-bezier(.22,1,.36,1);
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .poster:hover .poster-sheet img{
+  transform:scale(1.025) skew(.18deg,-.12deg);
+  filter:saturate(1.07) contrast(1.025);
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .poster-sheet img{transform:none!important;transition:none!important}
+}
+
+/* Fond béton indépendant : déplacement réel, opposé au mouvement du carrousel. */
+.wall-background{
+ position:absolute;inset:0;z-index:-2;pointer-events:none;
+ background-image:url('/images/photo-1750056661679-11e45b745e31.avif');
+ background-repeat:repeat;background-position:calc(50% - var(--wall-x,0px)) 0;background-size:50vw auto;
+ transform:none;
+ will-change:background-position;
+}
+body:before{z-index:-1}
+@media(max-width:800px){.wall-background{background-size:100vw auto}}
+@media(prefers-reduced-motion:reduce){.wall-background{will-change:auto}}
 </style>
 </head>
 <body>
-
+<div class="wall-background" aria-hidden="true"></div>
 <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-fill" id="scrollProgressFill"></span></div>
-<div class="cursor" id="cursor" aria-hidden="true"><span>VOIR</span></div>
-
-<header class="topbar">
-  <a class="brand" href="#accueil">TM<i>.</i></a>
-  <nav>
-    <a class="u" href="#prestations">Prestations</a>
-    <a class="u" href="#demarche">Ma démarche</a>
-    <a class="nav-cta" href="#contact">Me contacter <span class="arrow">↗</span></a>
-  </nav>
-</header>
-
+<header class="topbar"><a class="brand" href="#accueil">TM<i>.</i></a><nav><a href="#prestations">Prestations</a><a href="#demarche">Ma démarche</a><a class="nav-cta" href="#contact">Me contacter ↗</a></nav></header>
 <main id="accueil">
+<section class="hero"><div><div class="eyebrow">Photographe · Regard urbain · Instants réels</div><h1><span>Timéo</span><span>Massot<i style="color:var(--rust);font-style:normal">.</i></span></h1></div><div class="hero-note"><strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>Des images vivantes, spontanées et sincères. Je photographie ce qui se passe, pas ce qu'on vous demande de jouer.</div></section>
+<section aria-label="Galerie street photography"><div class="section-head"><p class="mono">01 / Mon regard en images</p><p class="mono">Street photography · Sélection personnelle</p></div>
+<div class="gallery-viewport" id="galleryViewport" aria-label="Galerie défilante, faites glisser pour explorer"><div class="wall">
+<article class="poster" style="--tilt:-2.2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Architecture urbaine et lumière de fin de journée"><div class="poster-caption"><span>Lumière urbaine</span><span>01</span></div></div></article>
+<article class="poster" style="--tilt:1.8deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85" alt="Rue et circulation dans une grande ville"><div class="poster-caption"><span>Dans le mouvement</span><span>02</span></div></div></article>
+<article class="poster" style="--tilt:-1.3deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85" alt="Perspective de bâtiments et rue urbaine"><div class="poster-caption"><span>Béton & lignes</span><span>03</span></div></div></article>
+<article class="poster" style="--tilt:1.5deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=900&q=85" alt="Scène de rue avec silhouettes et architecture"><div class="poster-caption"><span>Silhouettes</span><span>04</span></div></div></article>
+<article class="poster" style="--tilt:-2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=85" alt="Rue urbaine bordée de gratte-ciel"><div class="poster-caption"><span>Heure bleue</span><span>05</span></div></div></article>
+<article class="poster" style="--tilt:2.1deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Architecture contemporaine et lignes géométriques"><div class="poster-caption"><span>Instants de ville</span><span>06</span></div></div></article>
+</div></div><p class="gallery-note">FAITES GLISSER LES PHOTOS POUR EXPLORER LA SÉLECTION</p></section>
+<section class="intro" id="demarche"><div><div class="eyebrow">02 / Ma démarche</div><h2>Du bitume<br>à <span class="tape-highlight tape-second" data-tape>vos histoires.</span></h2></div><div class="intro-copy"><p>Je m'appelle Timéo. Depuis des heures passées à arpenter les rues, j'ai appris à observer la lumière, anticiper un geste et saisir un instant sans le figer. C'est cette passion pour les scènes spontanées qui a construit mon regard.</p><p>Aujourd'hui, j'ouvre mon objectif aux particuliers et aux événements : portraits, couples, soirées, anniversaires et mariages civils. Je débute cette activité de prestation, avec l'envie de raconter vos moments avec la même attention que je porte à la rue.</p><p>Mon approche est simple : pas de poses rigides ni de sourires forcés. Je vous guide quand il le faut, puis je laisse de la place à ce qui se passe naturellement. Vous profitez du moment ; je m'occupe d'en garder une trace sincère.</p><div class="signature">Lumière naturelle · Discrétion · Images sur le vif</div></div></section>
+<section class="services" id="prestations"><div class="services-top"><div><div class="eyebrow">03 / Ce que je propose</div><h2>Vos moments,<br>sans mode d'emploi.</h2></div><div class="mono">Trois formats pour commencer</div></div>
+<div class="services-grid">
+<article class="service"><div class="service-index">01 — PORTRAIT / COUPLE</div><h3>Séance en extérieur</h3><p>1h30 en ville, dans un lieu qui vous ressemble. Une séance détendue pour obtenir des photos naturelles, seul ou à deux.</p><div class="service-tag">Lumière naturelle · 1h30</div></article>
+<article class="service"><div class="service-index">02 — ÉVÉNEMENTS</div><h3>Soirées & anniversaires</h3><p>Un reportage discret pour garder les échanges, les rires et les petits moments que vous n'avez pas le temps de voir.</p><div class="service-tag">Reportage sur le vif</div></article>
+<article class="service"><div class="service-index">03 — MARIAGE CIVIL</div><h3>Petits comités</h3><p>Présent sans prendre toute la place, je raconte votre cérémonie et les instants partagés avec vos proches.</p><div class="service-tag">Tarif spécial lancement</div></article>
+</div></section>
+<section class="launch"><div class="launch-copy"><div class="eyebrow">Places limitées · Saison de lancement</div><h2>Une première histoire<br>à raconter ensemble.</h2><p>Pour mes <strong>5 premiers clients de la saison</strong>, je propose des <strong>tarifs de lancement très accessibles</strong>. Le meilleur moyen de démarrer avec un projet qui vous ressemble.</p></div><a class="launch-btn" href="#contact">Discuter de votre projet ↗</a><img class="launch-photo" src="/images/852679210_17970238218175007_5150743255253273492_n.webp" alt="Photographie en noir et blanc d'un arbre et d'un mur en pierre"></section>
+<section class="contact" id="contact"><div class="contact-copy"><div class="eyebrow">04 / On en parle ?</div><h2>Racontez-moi<br>votre idée.</h2><p>Une date, une envie, une occasion à garder en mémoire. Décrivez-moi votre projet : je vous répondrai pour en discuter et vous proposer une formule adaptée.</p></div>
+<form class="contact-form" id="contactForm">
+<div class="field"><label for="name">Nom</label><input id="name" name="name" autocomplete="name" placeholder="Votre nom" required></div>
+<div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></div>
+<div class="field"><label for="type">Type de projet</label><select id="type" name="type" required><option value="" selected disabled>Choisir une option</option><option>Portrait</option><option>Événement</option><option>Mariage</option><option>Autre</option></select></div>
+<div class="field"><label for="date">Date souhaitée</label><input id="date" name="date" type="date"></div>
+<div class="field full"><label for="message">Votre message</label><textarea id="message" name="message" placeholder="Quelques mots sur votre projet, le lieu, vos envies..." required></textarea></div>
+<div class="form-bottom"><div class="form-note">Aucune obligation : le premier échange sert à définir<br>vos envies et les possibilités.</div><button class="submit" type="submit">Envoyer ma demande ↗</button></div>
+<p class="form-status" id="formStatus" aria-live="polite"></p>
+</form></section>
 
-<!-- Ouverture plein écran -->
-<section class="hero" id="hero">
-  <div class="hero-bg" aria-hidden="true"><img id="heroImg" src="launch-photo.webp" alt=""></div>
-  <div class="eyebrow">Photographe · Regard urbain · Instants réels</div>
-  <h1 data-split="children"><span>Timéo</span><span>Massot<i>.</i></span></h1>
-  <div class="hero-note">
-    <strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>
-    Des images vivantes, spontanées et sincères. Je photographie ce qui se passe, pas ce qu'on vous demande de jouer.
-  </div>
-</section>
-
-<!-- Galerie horizontale -->
-<section class="gallery" id="galerie" aria-label="Galerie street photography">
-  <div class="gallery-pin" id="galleryPin">
-    <div class="section-head">
-      <p class="mono">01 / Mon regard en images</p>
-      <p class="mono">Street photography · Sélection personnelle</p>
-    </div>
-    <div class="gallery-viewport" id="galleryViewport">
-      <div class="wall" id="wall">
-        <article class="poster" tabindex="0" role="button" aria-label="Agrandir la photo : Lumière urbaine">
-          <div class="poster-frame"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Architecture urbaine et lumière de fin de journée" loading="lazy"></div>
-          <div class="poster-caption"><span>Lumière urbaine</span><span>01</span></div>
-        </article>
-        <article class="poster" tabindex="0" role="button" aria-label="Agrandir la photo : Dans le mouvement">
-          <div class="poster-frame"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85" alt="Rue et circulation dans une grande ville" loading="lazy"></div>
-          <div class="poster-caption"><span>Dans le mouvement</span><span>02</span></div>
-        </article>
-        <article class="poster" tabindex="0" role="button" aria-label="Agrandir la photo : Béton & lignes">
-          <div class="poster-frame"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85" alt="Perspective de bâtiments et rue urbaine" loading="lazy"></div>
-          <div class="poster-caption"><span>Béton & lignes</span><span>03</span></div>
-        </article>
-        <article class="poster" tabindex="0" role="button" aria-label="Agrandir la photo : Silhouettes">
-          <div class="poster-frame"><img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=900&q=85" alt="Scène de rue avec silhouettes et architecture" loading="lazy"></div>
-          <div class="poster-caption"><span>Silhouettes</span><span>04</span></div>
-        </article>
-        <article class="poster" tabindex="0" role="button" aria-label="Agrandir la photo : Heure bleue">
-          <div class="poster-frame"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=85" alt="Rue urbaine bordée de gratte-ciel" loading="lazy"></div>
-          <div class="poster-caption"><span>Heure bleue</span><span>05</span></div>
-        </article>
-        <article class="poster" tabindex="0" role="button" aria-label="Agrandir la photo : Instants de ville">
-          <div class="poster-frame"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Architecture contemporaine et lignes géométriques" loading="lazy"></div>
-          <div class="poster-caption"><span>Instants de ville</span><span>06</span></div>
-        </article>
-      </div>
-    </div>
-    <p class="gallery-note">FAITES GLISSER LES PHOTOS POUR EXPLORER LA SÉLECTION</p>
-  </div>
-</section>
-
-<!-- Démarche -->
-<section class="intro" id="demarche">
-  <div class="intro-media" data-parallax>
-    <img src="images/852679210_17970238218175007_5150743255253273492_n.webp" alt="" loading="lazy">
-  </div>
-  <div class="intro-right">
-    <div class="eyebrow">02 / Ma démarche</div>
-    <h2 data-split>Du bitume<br>à <span class="tape-highlight tape-second" data-tape>vos histoires.</span></h2>
-    <div class="intro-copy">
-      <p>Je m'appelle Timéo. Depuis des heures passées à arpenter les rues, j'ai appris à observer la lumière, anticiper un geste et saisir un instant sans le figer. C'est cette passion pour les scènes spontanées qui a construit mon regard.</p>
-      <p>Aujourd'hui, j'ouvre mon objectif aux particuliers et aux événements : portraits, couples, soirées, anniversaires et mariages civils. Je débute cette activité de prestation, avec l'envie de raconter vos moments avec la même attention que je porte à la rue.</p>
-      <p>Mon approche est simple : pas de poses rigides ni de sourires forcés. Je vous guide quand il le faut, puis je laisse de la place à ce qui se passe naturellement. Vous profitez du moment ; je m'occupe d'en garder une trace sincère.</p>
-      <div class="signature">Lumière naturelle · Discrétion · Images sur le vif</div>
-    </div>
-  </div>
-</section>
-
-<!-- Prestations -->
-<section class="services" id="prestations">
-  <div class="services-top">
-    <div>
-      <div class="eyebrow">03 / Ce que je propose</div>
-      <h2 data-split>Vos moments,<br>sans mode d'emploi.</h2>
-    </div>
-    <div class="mono">Trois formats pour commencer</div>
-  </div>
-  <div class="services-grid">
-    <article class="service" data-service>
-      <div class="service-index">01 — PORTRAIT / COUPLE</div>
-      <h3>Séance en extérieur</h3>
-      <p>1h30 en ville, dans un lieu qui vous ressemble. Une séance détendue pour obtenir des photos naturelles, seul ou à deux.</p>
-      <div class="service-tag">Lumière naturelle · 1h30</div>
-    </article>
-    <article class="service" data-service>
-      <div class="service-index">02 — ÉVÉNEMENTS</div>
-      <h3>Soirées & anniversaires</h3>
-      <p>Un reportage discret pour garder les échanges, les rires et les petits moments que vous n'avez pas le temps de voir.</p>
-      <div class="service-tag">Reportage sur le vif</div>
-    </article>
-    <article class="service" data-service>
-      <div class="service-index">03 — MARIAGE CIVIL</div>
-      <h3>Petits comités</h3>
-      <p>Présent sans prendre toute la place, je raconte votre cérémonie et les instants partagés avec vos proches.</p>
-      <div class="service-tag">Tarif spécial lancement</div>
-    </article>
-  </div>
-</section>
-
-<!-- Lancement -->
-<section class="launch" data-fade>
-  <div class="launch-copy">
-    <div class="eyebrow">Places limitées · Saison de lancement</div>
-    <h2 data-split>Une première histoire<br>à raconter ensemble.</h2>
-    <p>Pour mes <strong>5 premiers clients de la saison</strong>, je propose des <strong>tarifs de lancement très accessibles</strong>. Le meilleur moyen de démarrer avec un projet qui vous ressemble.</p>
-  </div>
-  <a class="launch-btn" href="#contact">Discuter de votre projet <span class="arrow">↗</span></a>
-  <img class="launch-photo" src="wall-texture.webp" alt="" aria-hidden="true" loading="lazy">
-</section>
-
-<!-- Contact -->
-<section class="contact" id="contact">
-  <div class="contact-copy" data-fade>
-    <div class="eyebrow">04 / On en parle ?</div>
-    <h2 data-split>Racontez-moi<br>votre idée.</h2>
-    <p>Une date, une envie, une occasion à garder en mémoire. Décrivez-moi votre projet : je vous répondrai pour en discuter et vous proposer une formule adaptée.</p>
-  </div>
-  <form class="contact-form" id="contactForm" data-fade>
-    <div class="field"><label for="name">Nom</label><input id="name" name="name" autocomplete="name" placeholder="Votre nom" required></div>
-    <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.fr" required></div>
-    <div class="field"><label for="type">Type de projet</label>
-      <select id="type" name="type" required>
-        <option value="" selected disabled>Choisir une option</option>
-        <option>Portrait</option>
-        <option>Événement</option>
-        <option>Mariage</option>
-        <option>Autre</option>
-      </select>
-    </div>
-    <div class="field"><label for="date">Date souhaitée</label><input id="date" name="date" type="date"></div>
-    <div class="field full"><label for="message">Votre message</label><textarea id="message" name="message" placeholder="Quelques mots sur votre projet, le lieu, vos envies..." required></textarea></div>
-    <div class="form-bottom">
-      <div class="form-note">Aucune obligation : le premier échange sert à définir<br>vos envies et les possibilités.</div>
-      <button class="submit" type="submit">Envoyer ma demande <span class="arrow">↗</span></button>
-    </div>
-    <p class="form-status" id="formStatus" aria-live="polite"></p>
-  </form>
-</section>
-
-<!-- Visionneuse -->
 <dialog class="photo-lightbox" id="photoLightbox" aria-label="Détail de la photographie">
-  <button class="lightbox-close" type="button" id="lbClose" aria-label="Fermer">×</button>
-  <div class="lightbox-layout">
-    <div class="lightbox-photo-wrap">
-      <img id="lightboxImage" alt="">
-      <div class="lightbox-photo-caption" id="lightboxCaption"></div>
-    </div>
-    <aside class="lightbox-info">
-      <div class="eyebrow">Archive photographique</div>
-      <h2 id="lightboxTitle">Photographie</h2>
-      <div id="lightboxMeta"></div>
-      <div class="lightbox-controls">
-        <button class="lb-btn" type="button" id="lbPrev" aria-label="Photo précédente">←</button>
-        <button class="lb-btn" type="button" id="lbNext" aria-label="Photo suivante">→</button>
-        <span class="lb-count" id="lbCount"></span>
-      </div>
-    </aside>
-  </div>
+ <button class="lightbox-close" type="button" aria-label="Fermer">×</button>
+ <div class="lightbox-layout">
+  <div class="lightbox-photo-wrap"><img id="lightboxImage" alt=""><div class="lightbox-photo-caption" id="lightboxCaption"></div></div>
+  <aside class="lightbox-info">
+   <div class="eyebrow">Archive photographique</div>
+   <h2 id="lightboxTitle">Photographie</h2>
+   <div class="lightbox-meta"><span class="mono">VILLE</span><strong id="lightboxLocation">Non renseignée</strong></div>
+   <div class="lightbox-meta"><span class="mono">AMBIANCE</span><strong id="lightboxMood">Instant urbain</strong></div>
+  </aside>
+ </div>
 </dialog>
 
 </main>
-
-<footer>
-  <span>© 2026 TIMÉO MASSOT</span>
-  <span>PHOTOGRAPHIE · FRANCE</span>
-  <a class="u" href="#accueil">RETOUR EN HAUT ↑</a>
-</footer>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<footer><span>© 2026 TIMÉO MASSOT</span><span>PHOTOGRAPHIE · FRANCE</span><a href="#accueil">RETOUR EN HAUT ↑</a></footer>
 <script>
-(() => {
-  "use strict";
 
-  const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const desktop = matchMedia("(min-width: 801px)").matches;
-  const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
-  const hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
 
-  /* ------------------------------------------------------------------
-     Barre de progression
-     ------------------------------------------------------------------ */
-  const progressFill = document.getElementById("scrollProgressFill");
-  const updateProgress = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    progressFill.style.transform = `scaleX(${p})`;
-  };
-  addEventListener("scroll", updateProgress, { passive: true });
-  addEventListener("resize", updateProgress);
-  updateProgress();
+/* Progression de lecture + parallaxe légère du mur, synchronisées sur le scroll */
+const progressFill=document.getElementById("scrollProgressFill");
+let scrollFrame=0;
+const prefersReducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function updateScrollEffects(){
+ const maxScroll=document.documentElement.scrollHeight-window.innerHeight;
+ const progress=maxScroll>0?Math.min(1,Math.max(0,window.scrollY/maxScroll)):0;
+ progressFill.style.transform="scaleX("+progress+")";
+ /* Le fond est dans le flux du document : le scroll le déplace naturellement, sans parallaxe JS ni retard. */
+ scrollFrame=0;
+}
+function requestScrollEffects(){
+ if(!scrollFrame) scrollFrame=requestAnimationFrame(updateScrollEffects);
+}
+window.addEventListener("scroll",requestScrollEffects,{passive:true});
+window.addEventListener("resize",requestScrollEffects);
+updateScrollEffects();
 
-  /* ------------------------------------------------------------------
-     Découpe des titres en lignes (apparition ligne par ligne)
-     data-split="children" : chaque enfant direct devient une ligne
-     sinon : découpe sur les <br>
-     ------------------------------------------------------------------ */
-  document.querySelectorAll("[data-split]").forEach(el => {
-    const groups = [];
-    if (el.dataset.split === "children") {
-      [...el.children].forEach(child => groups.push([child]));
-    } else {
-      let current = [];
-      [...el.childNodes].forEach(node => {
-        if (node.nodeName === "BR") { groups.push(current); current = []; }
-        else current.push(node);
-      });
-      groups.push(current);
-    }
-    el.textContent = "";
-    groups.forEach(nodes => {
-      const line = document.createElement("span");
-      line.className = "ln";
-      const inner = document.createElement("span");
-      inner.className = "ln-in";
-      nodes.forEach(n => {
-        if (n.nodeType === 3 && !n.textContent.trim()) return;
-        inner.appendChild(n);
-      });
-      line.appendChild(inner);
-      el.appendChild(line);
-    });
+
+/* Dévoilement des bandes de couleur à l'arrivée dans le viewport */
+const supportsReveal=("IntersectionObserver" in window)&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const tapeElements=[...document.querySelectorAll(".tape-highlight[data-tape]")];
+if(supportsReveal){
+ const tapeObserver=new IntersectionObserver((entries,observer)=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("is-tape-visible");
+    observer.unobserve(entry.target);
+   }
   });
+ },{threshold:0.15,rootMargin:"0px 0px -6% 0px"});
+ tapeElements.forEach(element=>tapeObserver.observe(element));
+}else{
+ tapeElements.forEach(element=>element.classList.add("is-tape-visible"));
+}
 
-  /* ------------------------------------------------------------------
-     Apparition des bandes de papier découpé
-     ------------------------------------------------------------------ */
-  const tapes = [...document.querySelectorAll(".tape-highlight[data-tape]")];
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const tapeObserver = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-tape-visible");
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
-    tapes.forEach(t => tapeObserver.observe(t));
-  } else {
-    tapes.forEach(t => t.classList.add("is-tape-visible"));
+/* Inclinaisons naturelles et différentes pour les six affiches */
+if(!prefersReducedMotion){
+ document.querySelectorAll(".poster").forEach((poster,index)=>{
+  const angle=(Math.random()*4-2);
+  poster.style.setProperty("--tilt",angle.toFixed(2)+"deg");
+ });
+}
+
+/* Apparitions progressives : observer initialisé avant de masquer les éléments */
+const revealSelector=".topbar .brand,.topbar nav a,.hero > *, .section-head > *, .poster,.gallery-note,.intro > *, .services-top > *, .service,.launch > *, .contact > *,footer > *";
+const revealTargets=[...document.querySelectorAll(revealSelector)];
+if(supportsReveal){
+ document.documentElement.classList.add("js");
+ revealTargets.forEach((element,index)=>{
+  element.classList.add("reveal");
+  if(element.classList.contains("poster")) element.style.transitionDelay=(index%3)*90+"ms";
+  if(element.classList.contains("service")) element.style.transitionDelay=(index%3)*110+"ms";
+ });
+ const revealObserver=new IntersectionObserver((entries,observer)=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){
+    entry.target.classList.add("is-visible");
+    observer.unobserve(entry.target);
+   }
+  });
+ },{threshold:0.01,rootMargin:"0px 0px -8% 0px"});
+ revealTargets.forEach(element=>revealObserver.observe(element));
+ /* Sécurité : aucun élément ne doit rester invisible si la géométrie du viewport change. */
+ const revealVisibleElements=()=>{
+  revealTargets.forEach(element=>{
+   const rect=element.getBoundingClientRect();
+   if(rect.top<window.innerHeight+40&&rect.bottom>-40) element.classList.add("is-visible");
+  });
+ };
+ window.addEventListener("load",revealVisibleElements,{once:true});
+ window.addEventListener("pageshow",revealVisibleElements);
+}else{
+ revealTargets.forEach(element=>element.classList.add("is-visible"));
+}
+
+
+/* Le fond béton reste fixe : le rectangle beige appartient uniquement à la section démarche. */
+
+/* Ouverture des photos : injecte la source, le titre et la ville avant affichage */
+const photoDetails=[
+ {title:"Lumière urbaine",city:"Ville à préciser",mood:"Lumière de fin de journée"},
+ {title:"Dans le mouvement",city:"Ville à préciser",mood:"Circulation et énergie urbaine"},
+ {title:"Béton & lignes",city:"Ville à préciser",mood:"Architecture et perspectives"},
+ {title:"Silhouettes",city:"Ville à préciser",mood:"Scène de rue"},
+ {title:"Heure bleue",city:"Ville à préciser",mood:"Ambiance citadine"},
+ {title:"Instants de ville",city:"Ville à préciser",mood:"Architecture contemporaine"}
+];
+
+/* Navigation horizontale au glisser-déposer + courbure dynamique des affiches */
+const galleryViewport=document.getElementById("galleryViewport");
+const galleryTrack=galleryViewport?.querySelector(".wall");
+if(galleryViewport&&galleryTrack){
+ let pointerStartX=0,scrollStart=0,dragging=false,dragDistance=0;
+ galleryViewport.addEventListener("pointerdown",event=>{
+  if(event.pointerType!=="mouse"||event.button!==0)return;
+  pointerStartX=event.clientX;scrollStart=galleryViewport.scrollLeft;dragDistance=0;dragging=true;
+  galleryViewport.classList.add("is-dragging");
+  galleryViewport.setPointerCapture(event.pointerId);
+ });
+ galleryViewport.addEventListener("pointermove",event=>{
+  if(!dragging)return;
+  const delta=event.clientX-pointerStartX;
+  dragDistance=Math.max(dragDistance,Math.abs(delta));
+  if(dragDistance>4)galleryViewport.scrollLeft=scrollStart-delta;
+ });
+ const stopGalleryDrag=()=>{
+  dragging=false;
+  galleryViewport.classList.remove("is-dragging");
+ };
+ galleryViewport.addEventListener("pointerup",stopGalleryDrag);
+ galleryViewport.addEventListener("pointercancel",stopGalleryDrag);
+ galleryViewport.addEventListener("lostpointercapture",stopGalleryDrag);
+ galleryViewport.addEventListener("wheel",event=>{
+  if(Math.abs(event.deltaY)<=Math.abs(event.deltaX))return;
+  const maxScroll=galleryViewport.scrollWidth-galleryViewport.clientWidth;
+  const atStart=galleryViewport.scrollLeft<=2;
+  const atEnd=galleryViewport.scrollLeft>=maxScroll-2;
+  /* Une fois arrivé au bout, la molette reprend le défilement vertical de la page. */
+  if((event.deltaY<0&&atStart)||(event.deltaY>0&&atEnd))return;
+  event.preventDefault();
+  galleryViewport.scrollLeft+=event.deltaY;
+ },{passive:false});
+ galleryViewport.addEventListener("click",event=>{
+  if(dragDistance>5){event.preventDefault();event.stopPropagation();dragDistance=0;}
+ },true);
+ let curveFrame=0;
+ const updateGalleryCurve=()=>{
+  curveFrame=0;
+  document.body.style.setProperty("--wall-x",`${galleryViewport.scrollLeft}px`);
+  const center=galleryViewport.getBoundingClientRect().left+galleryViewport.clientWidth/2;
+  const radius=Math.max(1,galleryViewport.clientWidth*.62);
+  galleryTrack.querySelectorAll(".poster").forEach(card=>{
+   const rect=card.getBoundingClientRect();
+   const distance=(rect.left+rect.width/2-center)/radius;
+   const amount=Math.min(1,Math.abs(distance));
+   const curveY=Math.pow(amount,1.8)*58;
+   const curveRot=Math.max(-17,Math.min(17,distance*17));
+   card.style.setProperty("--curve-y",curveY.toFixed(1)+"px");
+   card.style.setProperty("--curve-rot",curveRot.toFixed(2)+"deg");
+  });
+ };
+ const requestGalleryCurve=()=>{if(!curveFrame)curveFrame=requestAnimationFrame(updateGalleryCurve)};
+ galleryViewport.addEventListener("scroll",requestGalleryCurve,{passive:true});
+ window.addEventListener("resize",requestGalleryCurve);
+ requestGalleryCurve();
+}
+
+const photoDialog=document.getElementById("photoLightbox");
+const modalImage=document.getElementById("lightboxImage");
+const photoCards=[...document.querySelectorAll(".poster")];
+
+function openPhotoModal(card,index){
+ const image=card.querySelector("img");
+ if(!image) return;
+ const details=photoDetails[index]||{};
+ const caption=card.querySelector(".poster-caption span");
+ const title=details.title||caption?.textContent?.trim()||image.alt||"Photographie";
+ const city=details.city||"Ville à préciser";
+ const imageUrl=image.src;
+ if(!imageUrl) return;
+
+ modalImage.src=imageUrl;
+ modalImage.alt=image.alt||title;
+ document.getElementById("lightboxCaption").textContent=title;
+ document.getElementById("lightboxTitle").textContent=title;
+ document.getElementById("lightboxLocation").textContent=city;
+ document.getElementById("lightboxMood").textContent=details.mood||"Instant urbain";
+
+ if(!photoDialog.open) photoDialog.showModal();
+}
+
+photoCards.forEach((card,index)=>{
+ const details=photoDetails[index]||{};
+ const caption=card.querySelector(".poster-caption span");
+ const title=details.title||caption?.textContent?.trim()||"Photographie";
+ card.setAttribute("role","button");
+ card.setAttribute("tabindex","0");
+ card.setAttribute("aria-label","Agrandir la photo : "+title);
+ card.addEventListener("keydown",event=>{
+  if(event.key==="Enter"||event.key===" "){
+   event.preventDefault();
+   openPhotoModal(card,index);
   }
+ });
+});
+/* Délégation du clic : l'image entière et sa légende ouvrent la visionneuse. */
+document.querySelector(".wall")?.addEventListener("click",event=>{
+ const card=event.target.closest(".poster");
+ if(!card) return;
+ const index=photoCards.indexOf(card);
+ if(index>=0) openPhotoModal(card,index);
+});
+document.querySelector(".lightbox-close").addEventListener("click",()=>photoDialog.close());
+photoDialog.addEventListener("click",event=>{if(event.target===photoDialog)photoDialog.close();});
 
-  /* ------------------------------------------------------------------
-     Curseur personnalisé
-     ------------------------------------------------------------------ */
-  const cursor = document.getElementById("cursor");
-  if (finePointer && !reduceMotion) {
-    document.body.classList.add("has-cursor");
-    let mx = innerWidth / 2, my = innerHeight / 2, cx = mx, cy = my;
-    addEventListener("mousemove", e => {
-      mx = e.clientX; my = e.clientY;
-      cursor.classList.add("is-visible");
-    });
-    document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
-    const follow = () => {
-      cx += (mx - cx) * 0.22;
-      cy += (my - cy) * 0.22;
-      cursor.style.transform = `translate(${cx}px, ${cy}px)`;
-      requestAnimationFrame(follow);
-    };
-    follow();
-    document.querySelectorAll(".poster").forEach(p => {
-      p.addEventListener("mouseenter", () => cursor.classList.add("is-view"));
-      p.addEventListener("mouseleave", () => cursor.classList.remove("is-view"));
-    });
-  }
 
-  /* ------------------------------------------------------------------
-     Visionneuse
-     ------------------------------------------------------------------ */
-  const photoDetails = [
-    { title: "Lumière urbaine",    lieu: null, ambiance: "Lumière de fin de journée", appareil: null, focale: null },
-    { title: "Dans le mouvement",  lieu: null, ambiance: "Circulation et énergie urbaine", appareil: null, focale: null },
-    { title: "Béton & lignes",     lieu: null, ambiance: "Architecture et perspectives", appareil: null, focale: null },
-    { title: "Silhouettes",        lieu: null, ambiance: "Scène de rue", appareil: null, focale: null },
-    { title: "Heure bleue",        lieu: null, ambiance: "Ambiance citadine", appareil: null, focale: null },
-    { title: "Instants de ville",  lieu: null, ambiance: "Architecture contemporaine", appareil: null, focale: null }
-  ];
+/* Aligne le début du grand fond beige sur le haut de la section démarche. */
+const paperMain=document.querySelector("main");
+const paperIntro=document.querySelector(".intro");
+function updatePaperStart(){
+ if(!paperMain||!paperIntro)return;
+ const top=paperIntro.getBoundingClientRect().top+window.scrollY-(paperMain.getBoundingClientRect().top+window.scrollY);
+ paperMain.style.setProperty("--paper-start",top+"px");
+}
+updatePaperStart();
+window.addEventListener("load",updatePaperStart);
+window.addEventListener("resize",updatePaperStart);
 
-  const dialog = document.getElementById("photoLightbox");
-  const lbImage = document.getElementById("lightboxImage");
-  const lbCaption = document.getElementById("lightboxCaption");
-  const lbTitle = document.getElementById("lightboxTitle");
-  const lbMeta = document.getElementById("lightboxMeta");
-  const lbCount = document.getElementById("lbCount");
-  const posters = [...document.querySelectorAll(".poster")];
-  let currentIndex = 0;
-
-  function showPhoto(index) {
-    const count = posters.length;
-    currentIndex = (index + count) % count;
-    const img = posters[currentIndex].querySelector("img");
-    const d = photoDetails[currentIndex] || {};
-    const title = d.title || img.alt;
-
-    lbImage.src = img.src;
-    lbImage.alt = img.alt;
-    lbCaption.textContent = title;
-    lbTitle.textContent = title;
-    lbCount.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(count).padStart(2, "0")}`;
-
-    // Seules les informations renseignées sont affichées
-    lbMeta.textContent = "";
-    [["LIEU", d.lieu], ["AMBIANCE", d.ambiance], ["APPAREIL", d.appareil], ["FOCALE", d.focale]]
-      .filter(([, v]) => v)
-      .forEach(([label, value]) => {
-        const row = document.createElement("div");
-        row.className = "lightbox-meta";
-        row.innerHTML = `<span class="mono"></span><strong></strong>`;
-        row.querySelector(".mono").textContent = label;
-        row.querySelector("strong").textContent = value;
-        lbMeta.appendChild(row);
-      });
-  }
-
-  posters.forEach((poster, i) => {
-    poster.addEventListener("click", () => {
-      showPhoto(i);
-      if (!dialog.open) dialog.showModal();
-    });
-    poster.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        poster.click();
-      }
-    });
+/* Formulaire Formspree : remplace l'identifiant par celui fourni dans ton tableau de bord Formspree.
+   Format attendu : https://formspree.io/f/xxxxxxxx */
+const FORMSPREE_ENDPOINT="https://formspree.io/f/REMPLACER_PAR_ID";
+const form=document.getElementById("contactForm");
+const formStatus=document.getElementById("formStatus");
+form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!form.reportValidity()) return;
+ if(FORMSPREE_ENDPOINT.includes("REMPLACER_PAR_ID")){
+  formStatus.className="form-status error";
+  formStatus.textContent="Le formulaire est prêt. Il manque l'identifiant Formspree pour activer la réception des demandes par email.";
+  return;
+ }
+ const submitButton=form.querySelector(".submit");
+ const originalButtonText=submitButton.textContent;
+ submitButton.disabled=true;
+ submitButton.textContent="Envoi en cours…";
+ formStatus.className="form-status";
+ formStatus.textContent="";
+ try{
+  const response=await fetch(FORMSPREE_ENDPOINT,{
+   method:"POST",
+   body:new FormData(form),
+   headers:{Accept:"application/json"}
   });
-
-  document.getElementById("lbClose").addEventListener("click", () => dialog.close());
-  document.getElementById("lbPrev").addEventListener("click", () => showPhoto(currentIndex - 1));
-  document.getElementById("lbNext").addEventListener("click", () => showPhoto(currentIndex + 1));
-  dialog.addEventListener("click", e => { if (e.target === dialog) dialog.close(); });
-  dialog.addEventListener("keydown", e => {
-    if (e.key === "ArrowLeft") showPhoto(currentIndex - 1);
-    if (e.key === "ArrowRight") showPhoto(currentIndex + 1);
-  });
-
-  /* ------------------------------------------------------------------
-     Formulaire Formspree
-     Remplacer REMPLACER_PAR_ID par l'identifiant du tableau de bord
-     Formspree (format : https://formspree.io/f/xxxxxxxx)
-     ------------------------------------------------------------------ */
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/REMPLACER_PAR_ID";
-  const form = document.getElementById("contactForm");
-  const formStatus = document.getElementById("formStatus");
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    if (FORMSPREE_ENDPOINT.includes("REMPLACER_PAR_ID")) {
-      formStatus.className = "form-status error";
-      formStatus.textContent = "Le formulaire est prêt. Il manque l'identifiant Formspree pour activer la réception des demandes par email.";
-      return;
-    }
-    const btn = form.querySelector(".submit");
-    const original = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = "Envoi en cours…";
-    formStatus.className = "form-status";
-    formStatus.textContent = "";
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: "POST",
-        body: new FormData(form),
-        headers: { Accept: "application/json" }
-      });
-      if (!response.ok) throw new Error("Formspree a refusé la demande.");
-      form.reset();
-      formStatus.className = "form-status success";
-      formStatus.textContent = "Votre demande a bien été envoyée. Timéo vous répondra dès que possible.";
-    } catch (err) {
-      formStatus.className = "form-status error";
-      formStatus.textContent = "L'envoi a échoué. Vérifiez votre connexion ou réessayez dans quelques instants.";
-    } finally {
-      btn.disabled = false;
-      btn.textContent = original;
-    }
-  });
-
-  /* ------------------------------------------------------------------
-     Animations GSAP + ScrollTrigger + Lenis
-     Sans JS ou avec mouvement réduit, tout reste visible en CSS seul.
-     ------------------------------------------------------------------ */
-  if (!hasGSAP || reduceMotion) return;
-
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Smooth scroll à inertie
-  if (typeof Lenis !== "undefined") {
-    const lenis = new Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.4 });
-    lenis.on("scroll", ScrollTrigger.update);
-    gsap.ticker.add(time => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
-
-  // Hero : titre qui remonte ligne par ligne, zoom arrière au défilement
-  gsap.from("#hero h1 .ln-in", { yPercent: 115, duration: 1.3, ease: "expo.out", stagger: 0.14, delay: 0.15 });
-  gsap.from("#hero .eyebrow, #hero .hero-note", { opacity: 0, y: 20, duration: 1.1, ease: "power3.out", stagger: 0.12, delay: 0.5 });
-  gsap.fromTo("#heroImg", { scale: 1.22 }, {
-    scale: 1, ease: "none",
-    scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true }
-  });
-
-  // Titres de section : apparition ligne par ligne
-  gsap.utils.toArray("main h2[data-split]").forEach(h => {
-    gsap.from(h.querySelectorAll(".ln-in"), {
-      yPercent: 115, duration: 1.1, ease: "expo.out", stagger: 0.1,
-      scrollTrigger: { trigger: h, start: "top 88%" }
-    });
-  });
-
-  // Éléments à fondu au scroll
-  gsap.utils.toArray("[data-fade]").forEach(el => {
-    gsap.from(el, {
-      opacity: 0, y: 40, duration: 1.1, ease: "power3.out",
-      scrollTrigger: { trigger: el, start: "top 88%" }
-    });
-  });
-
-  // Cartes de prestations en cascade
-  gsap.from("[data-service]", {
-    opacity: 0, y: 60, duration: 1, ease: "power3.out", stagger: 0.16,
-    scrollTrigger: { trigger: ".services-grid", start: "top 85%" }
-  });
-
-  // Démarche : photo N&B en parallaxe à côté du texte
-  const parallaxImg = document.querySelector("[data-parallax] img");
-  if (parallaxImg) {
-    gsap.fromTo(parallaxImg, { yPercent: -8 }, {
-      yPercent: 8, ease: "none",
-      scrollTrigger: { trigger: "#demarche", start: "top bottom", end: "bottom top", scrub: true }
-    });
-  }
-
-  // Launch : léger décalage du visuel
-  gsap.fromTo(".launch-photo", { yPercent: -6 }, {
-    yPercent: 6, ease: "none",
-    scrollTrigger: { trigger: ".launch", start: "top bottom", end: "bottom top", scrub: true }
-  });
-
-  // Galerie : piste horizontale pilotée par le scroll vertical (desktop uniquement)
-  if (desktop) {
-    const wall = document.getElementById("wall");
-    const pin = document.getElementById("galleryPin");
-    const viewportWidth = () => document.documentElement.clientWidth;
-
-    const hTween = gsap.to(wall, {
-      x: () => -(wall.scrollWidth - viewportWidth()),
-      ease: "none",
-      scrollTrigger: {
-        trigger: "#galerie",
-        start: "top top",
-        end: () => "+=" + Math.max(0, wall.scrollWidth - viewportWidth()),
-        pin: pin,
-        scrub: 1,
-        anticipatePin: 1,
-        invalidateOnRefresh: true
-      }
-    });
-
-    // Parallaxe interne de chaque cadre, liée au déplacement horizontal
-    posters.forEach(poster => {
-      const img = poster.querySelector("img");
-      gsap.fromTo(img, { xPercent: -7 }, {
-        xPercent: 7, ease: "none",
-        scrollTrigger: {
-          trigger: poster,
-          containerAnimation: hTween,
-          start: "left right",
-          end: "right left",
-          scrub: true
-        }
-      });
-    });
-  }
-
-  ScrollTrigger.refresh();
-})();
+  if(!response.ok) throw new Error("Formspree a refusé la demande.");
+  form.reset();
+  formStatus.className="form-status success";
+  formStatus.textContent="Votre demande a bien été envoyée. Timéo vous répondra dès que possible.";
+ }catch(error){
+  formStatus.className="form-status error";
+  formStatus.textContent="L'envoi a échoué. Vérifiez votre connexion ou réessayez dans quelques instants.";
+ }finally{
+  submitButton.disabled=false;
+  submitButton.textContent=originalButtonText;
+ }
+});
 </script>
-</body>
-</html>
+</body></html>
