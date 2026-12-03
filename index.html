@@ -11,7 +11,7 @@
 :root{--ink:#191a17;--paper:#e9e6de;--muted:#6d6c65;--line:rgba(25,26,23,.22);--acid:#d8f36a;--rust:#a84932}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{position:relative;margin:0;color:var(--ink);font-family:'Space Grotesk',sans-serif;background:#aaa9a1;min-height:100vh;--wall-x:0px;isolation:isolate}body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(232,229,220,.46),rgba(195,193,184,.38)),url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");z-index:-1}
 a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.mono,.eyebrow{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}.topbar{height:74px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;background:rgba(222,220,211,.84);backdrop-filter:blur(14px)}.brand{font-weight:700;letter-spacing:-.08em;font-size:19px}.brand i{font-style:normal;color:var(--rust)}nav{display:flex;align-items:center;gap:34px;font-size:12px}nav a{opacity:.72;transition:opacity .2s}nav a:hover{opacity:1}.nav-cta{padding:11px 17px;border-radius:99px;background:var(--ink);color:#f4f1e9;opacity:1}main{max-width:1440px;margin:auto;padding:0 5vw 90px}
-.hero{padding:76px 0 42px;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}.eyebrow{display:flex;align-items:center;gap:10px;color:#56564f}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rust)}h1{font-size:clamp(58px,11vw,154px);line-height:.77;letter-spacing:-.105em;margin:28px 0 0;font-weight:700;text-transform:uppercase}h1 span{display:block}.hero-note{max-width:230px;font-size:13px;line-height:1.6;color:#55554f;padding-bottom:8px}.hero-note strong{display:block;color:var(--ink);font-size:14px;margin-bottom:8px}.section-head{border-top:1px solid var(--line);padding:17px 0 22px;display:flex;justify-content:space-between;align-items:center}.section-head p{margin:0}
+.hero{margin:0 -5vw;padding:76px 5vw 42px;position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1fr auto;align-items:end;gap:28px}.eyebrow{display:flex;align-items:center;gap:10px;color:#56564f}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rust)}h1{font-size:clamp(58px,11vw,154px);line-height:.77;letter-spacing:-.105em;margin:28px 0 0;font-weight:700;text-transform:uppercase}h1 span{display:block}.hero-note{max-width:230px;font-size:13px;line-height:1.6;color:#55554f;padding-bottom:8px}.hero-note strong{display:block;color:var(--ink);font-size:14px;margin-bottom:8px}.section-head{border-top:1px solid var(--line);padding:17px 0 22px;display:flex;justify-content:space-between;align-items:center}.section-head p{margin:0}
 .wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:58px 5.5%;align-items:center;padding:18px 3.5% 65px}.poster{position:relative;isolation:isolate;z-index:0;transform:rotate(var(--tilt));transition:transform .65s cubic-bezier(.2,.8,.2,1);perspective:1100px}.poster:nth-child(3n+2){margin-top:42px}.poster:nth-child(3n){margin-top:-18px}.poster:hover{z-index:3}.poster:before{display:none!important;content:"";position:absolute;top:-7px;left:50%;width:52px;height:15px;transform:translateX(-50%) rotate(-2deg);background:linear-gradient(180deg,rgba(244,239,216,.94),rgba(220,211,179,.78) 55%,rgba(198,188,157,.68));border:1px solid rgba(115,105,78,.13);box-shadow:0 1px 1px rgba(45,40,28,.2),0 2px 4px rgba(35,31,23,.16),inset 0 1px rgba(255,255,255,.48);clip-path:polygon(2% 2%,98% 0,100% 94%,1% 100%);z-index:4;pointer-events:none}.poster-sheet{position:relative;z-index:1;padding:9px 9px 10px;background:#f1eee6;border:1px solid rgba(50,46,37,.12);box-shadow:0 12px 25px #1d1c183d,0 3px 6px #1d1c182b;transform-origin:50% 0;transform:perspective(1100px) rotateX(0deg) rotateY(0deg);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s cubic-bezier(.2,.8,.2,1);will-change:transform,box-shadow;backface-visibility:hidden}.poster:hover .poster-sheet{transform:perspective(1100px) rotateX(2.8deg) rotateY(.35deg);box-shadow:0 30px 38px -22px rgba(0,0,0,.52),0 12px 18px -8px rgba(0,0,0,.24),0 3px 6px #1d1c182b}.poster img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;filter:saturate(.88);transition:filter .5s}.poster:hover img{filter:saturate(1)}.poster-caption{display:flex;justify-content:space-between;padding:10px 1px 0;font:9px 'DM Mono',monospace;text-transform:uppercase;color:#5d5c56;letter-spacing:.06em}.gallery-note{font:10px 'DM Mono',monospace;text-align:center;color:#68675f;padding:0 0 15px}
 .intro{border-top:1px solid var(--line);padding:78px 0 160px;display:grid;grid-template-columns:1fr 1.05fr;gap:10%;align-items:start}.intro h2,.services h2,.contact h2{font-size:clamp(42px,6vw,78px);letter-spacing:-.085em;line-height:.9;margin:18px 0 0}.intro-copy{max-width:560px;font-size:16px;line-height:1.75}.intro-copy p{margin:0 0 19px}.intro-copy .signature{font:10px 'DM Mono',monospace;color:#66655e;text-transform:uppercase;letter-spacing:.08em;margin-top:27px}
 .services{border-top:1px solid var(--line);padding:70px 0 80px}.services-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:35px}.services-top h2{margin-top:18px}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.service{border:1px solid var(--line);background:rgba(235,232,223,.68);padding:27px 25px 29px;min-height:260px;display:flex;flex-direction:column;transition:transform .3s,background .3s,box-shadow .3s}.service:hover{transform:translateY(-7px);background:#eeebe3;box-shadow:0 16px 30px #29271b18}.service-index{font:10px 'DM Mono',monospace;color:#77766f}.service h3{font-size:25px;line-height:1.04;letter-spacing:-.06em;margin:39px 0 13px}.service p{font-size:13px;line-height:1.6;color:#626159;margin:0}.service .service-tag{margin-top:auto;padding-top:25px;font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.07em;color:var(--rust)}
@@ -184,6 +184,12 @@ a,button{ -webkit-tap-highlight-color:transparent}
 body:before{z-index:-1}
 @media(max-width:800px){.wall-background{background-size:100vw auto}}
 @media(prefers-reduced-motion:reduce){.wall-background{will-change:auto}}
+
+/* Révélation : le curseur gomme le béton pour laisser apparaître la photo */
+.hero>*:not(.hero-stage){position:relative;z-index:1}
+.hero-stage{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.hero-reveal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(.2) contrast(1.05)}
+.hero-erase{position:absolute;inset:0;width:100%;height:100%;display:block}
 </style>
 </head>
 <body>
@@ -191,7 +197,7 @@ body:before{z-index:-1}
 <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress-fill" id="scrollProgressFill"></span></div>
 <header class="topbar"><a class="brand" href="#accueil">TM<i>.</i></a><nav><a href="#prestations">Prestations</a><a href="#demarche">Ma démarche</a><a class="nav-cta" href="#contact">Me contacter ↗</a></nav></header>
 <main id="accueil">
-<section class="hero"><div><div class="eyebrow">Photographe · Regard urbain · Instants réels</div><h1><span>Timéo</span><span>Massot<i style="color:var(--rust);font-style:normal">.</i></span></h1></div><div class="hero-note"><strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>Des images vivantes, spontanées et sincères. Je photographie ce qui se passe, pas ce qu'on vous demande de jouer.</div></section>
+<section class="hero"><div class="hero-stage" aria-hidden="true"><img class="hero-reveal" src="launch-photo.webp" alt=""><canvas class="hero-erase" id="heroErase"></canvas></div><div><div class="eyebrow">Photographe · Regard urbain · Instants réels</div><h1><span>Timéo</span><span>Massot<i style="color:var(--rust);font-style:normal">.</i></span></h1></div><div class="hero-note"><strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>Des images vivantes, spontanées et sincères. Je photographie ce qui se passe, pas ce qu'on vous demande de jouer.</div></section>
 <section aria-label="Galerie street photography"><div class="section-head"><p class="mono">01 / Mon regard en images</p><p class="mono">Street photography · Sélection personnelle</p></div>
 <div class="gallery-viewport" id="galleryViewport" aria-label="Galerie défilante, faites glisser pour explorer"><div class="wall">
 <article class="poster" style="--tilt:-2.2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Architecture urbaine et lumière de fin de journée"><div class="poster-caption"><span>Lumière urbaine</span><span>01</span></div></div></article>
@@ -484,5 +490,122 @@ form.addEventListener("submit",async event=>{
   submitButton.textContent=originalButtonText;
  }
 });
+
+/* Révélation : le curseur gomme le béton et laisse apparaître la photo */
+(function heroReveal(){
+  const hero = document.querySelector(".hero");
+  const canvas = document.getElementById("heroErase");
+  if (!hero || !canvas) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    hero.querySelector(".hero-stage")?.remove();
+    return;
+  }
+  const ctx = canvas.getContext("2d");
+  const concreteImg = new Image();
+  concreteImg.src = "images/photo-1750056661679-11e45b745e31.avif";
+  const concrete = document.createElement("canvas");
+  const cctx = concrete.getContext("2d");
+  const pointer = { x: null, y: null, sx: null, sy: null };
+  const particles = [];
+  let W = 1, H = 1, dpr = 1, rafId = 0, running = false, last = 0;
+
+  const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+
+  // Taille du pinceau au cours de sa vie : gonfle, tient, puis disparaît
+  function radius(p) {
+    const a = p.age;
+    if (a < 2) return p.base * (1 + easeInOut(a / 2));
+    if (a < 3) return p.base * 2;
+    const t = Math.min(1, (a - 3) / 4);
+    return p.base * 2 * (1 - Math.pow(t, 4));
+  }
+
+  function drawConcrete() {
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cctx.clearRect(0, 0, W, H);
+    if (!concreteImg.naturalWidth) return;
+    const tileW = Math.max(260, innerWidth * 0.5);
+    const tileH = tileW * concreteImg.naturalHeight / concreteImg.naturalWidth;
+    for (let y = 0; y < H; y += tileH)
+      for (let x = 0; x < W; x += tileW)
+        cctx.drawImage(concreteImg, x, y, tileW, tileH);
+  }
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = hero.offsetWidth;
+    H = hero.offsetHeight;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    concrete.width = canvas.width;
+    concrete.height = canvas.height;
+    drawConcrete();
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+
+    if (pointer.x !== null) {
+      // Lissage du curseur, comme dans le composant de référence
+      pointer.sx += (pointer.x - pointer.sx) * 0.1;
+      pointer.sy += (pointer.y - pointer.sy) * 0.1;
+      const diff = Math.hypot(pointer.x - pointer.sx, pointer.y - pointer.sy);
+      if (diff > 0.01) {
+        particles.push({ x: pointer.sx, y: pointer.sy, base: Math.max(12, diff * 1.6), age: 0 });
+      }
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+      particles[i].age += dt;
+      if (particles[i].age >= 7) particles.splice(i, 1);
+    }
+
+    // 1) on repose le béton, 2) on le gomme là où passent les particules
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(concrete, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "destination-out";
+    for (const p of particles) {
+      const r = radius(p);
+      if (r < 1) continue;
+      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
+      g.addColorStop(0, "rgba(0,0,0,1)");
+      g.addColorStop(0.55, "rgba(0,0,0,0.95)");
+      g.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalCompositeOperation = "source-over";
+
+    rafId = requestAnimationFrame(frame);
+  }
+
+  function onMove(e) {
+    const r = hero.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    if (pointer.sx === null) { pointer.sx = x; pointer.sy = y; }
+    pointer.x = x; pointer.y = y;
+  }
+
+  hero.addEventListener("pointermove", onMove, { passive: true });
+  hero.addEventListener("pointerdown", onMove, { passive: true });
+  concreteImg.addEventListener("load", drawConcrete);
+  addEventListener("resize", resize);
+  resize();
+
+  // Ne tourne que lorsque le hero est visible
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && !running) {
+      running = true; last = performance.now();
+      rafId = requestAnimationFrame(frame);
+    } else if (!entry.isIntersecting && running) {
+      running = false; cancelAnimationFrame(rafId);
+    }
+  }).observe(hero);
+})();
 </script>
 </body></html>
