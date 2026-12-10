@@ -505,22 +505,15 @@ form.addEventListener("submit",async event=>{
   concreteImg.src = "images/photo-1750056661679-11e45b745e31.avif";
   const concrete = document.createElement("canvas");
   const cctx = concrete.getContext("2d");
-  const pointer = { x: null, y: null, sx: null, sy: null };
-  const particles = [];
+  // Masque de révélation : son opacité = quantité de béton gommé.
+  // Il se referme en fondu continu, donc pas de points qui rétrécissent.
+  const mask = document.createElement("canvas");
+  const mctx = mask.getContext("2d");
+  const pointer = { x: null, y: null, sx: null, sy: null, px: null, py: null };
+  const BRUSH = 26;   // rayon du pinceau (px CSS)
+  const FADE = 1.8;   // vitesse de refermeture (plus grand = plus rapide)
+  const SMOOTH = 0.3; // lissage du curseur (0 = figé, 1 = brut)
   let W = 1, H = 1, dpr = 1, rafId = 0, running = false, last = 0;
-
-  const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-
-  // Taille du pinceau au cours de sa vie : gonfle, tient, puis disparaît.
-  // Durée de vie courte (LIFE s) pour que le béton revienne vite après le passage.
-  const LIFE = 2.6;
-  function radius(p) {
-    const a = p.age;
-    if (a < 0.4) return p.base * (1 + easeInOut(a / 0.4));
-    if (a < 0.8) return p.base * 2;
-    const t = Math.min(1, (a - 0.8) / (LIFE - 0.8));
-    return p.base * 2 * (1 - Math.pow(t, 3));
-  }
 
   function drawConcrete() {
     cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -541,6 +534,8 @@ form.addEventListener("submit",async event=>{
     canvas.height = Math.round(H * dpr);
     concrete.width = canvas.width;
     concrete.height = canvas.height;
+    mask.width = canvas.width;
+    mask.height = canvas.height;
     drawConcrete();
   }
 
@@ -549,39 +544,44 @@ form.addEventListener("submit",async event=>{
     last = now;
 
     if (pointer.x !== null) {
-      // Lissage du curseur, comme dans le composant de référence
-      pointer.sx += (pointer.x - pointer.sx) * 0.1;
-      pointer.sy += (pointer.y - pointer.sy) * 0.1;
-      const diff = Math.hypot(pointer.x - pointer.sx, pointer.y - pointer.sy);
-      if (diff > 0.01) {
-        // Pinceau plafonné : rayon de base 8 à 22 px (rayon max ≈ 2x)
-        particles.push({ x: pointer.sx, y: pointer.sy, base: Math.min(22, Math.max(8, diff * 0.5)), age: 0 });
+      pointer.sx += (pointer.x - pointer.sx) * SMOOTH;
+      pointer.sy += (pointer.y - pointer.sy) * SMOOTH;
+    }
+
+    // 1) Le masque se referme doucement (fondu exponentiel, indépendant de la vitesse)
+    mctx.setTransform(1, 0, 0, 1, 0, 0);
+    mctx.globalCompositeOperation = "destination-out";
+    mctx.fillStyle = "rgba(0,0,0," + (1 - Math.exp(-FADE * dt)) + ")";
+    mctx.fillRect(0, 0, mask.width, mask.height);
+
+    // 2) Trait continu entre la position précédente et la nouvelle, avec bord doux
+    if (pointer.x !== null && pointer.sx !== null) {
+      if (pointer.px !== null) {
+        mctx.globalCompositeOperation = "source-over";
+        mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mctx.strokeStyle = "#000";
+        mctx.lineCap = "round";
+        mctx.lineJoin = "round";
+        mctx.lineWidth = BRUSH * 2;
+        mctx.shadowColor = "#000";
+        mctx.shadowBlur = BRUSH * 0.6 * dpr;
+        mctx.beginPath();
+        mctx.moveTo(pointer.px, pointer.py);
+        mctx.lineTo(pointer.sx, pointer.sy);
+        mctx.stroke();
+        mctx.shadowBlur = 0;
       }
+      pointer.px = pointer.sx;
+      pointer.py = pointer.sy;
     }
 
-    for (let i = particles.length - 1; i >= 0; i--) {
-      particles[i].age += dt;
-      if (particles[i].age >= LIFE) particles.splice(i, 1);
-    }
-
-    // 1) on repose le béton, 2) on le gomme là où passent les particules
+    // 3) Le béton = photo visible là où le masque est transparent
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(concrete, 0, 0);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = "destination-out";
-    for (const p of particles) {
-      const r = radius(p);
-      if (r < 1) continue;
-      const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r);
-      g.addColorStop(0, "rgba(0,0,0,1)");
-      g.addColorStop(0.55, "rgba(0,0,0,0.95)");
-      g.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.drawImage(mask, 0, 0);
     ctx.globalCompositeOperation = "source-over";
 
     rafId = requestAnimationFrame(frame);
@@ -590,14 +590,18 @@ form.addEventListener("submit",async event=>{
   function onMove(e) {
     const r = hero.getBoundingClientRect();
     const x = e.clientX - r.left, y = e.clientY - r.top;
-    if (pointer.sx === null) { pointer.sx = x; pointer.sy = y; }
+    if (pointer.sx === null) { pointer.sx = x; pointer.sy = y; pointer.px = null; pointer.py = null; }
     pointer.x = x; pointer.y = y;
+  }
+
+  // Curseur sorti du hero : on arrête de gommer, le béton revient en fondu
+  function onLeave() {
+    pointer.x = pointer.y = pointer.sx = pointer.sy = pointer.px = pointer.py = null;
   }
 
   hero.addEventListener("pointermove", onMove, { passive: true });
   hero.addEventListener("pointerdown", onMove, { passive: true });
-  // Curseur sorti du hero : on arrête de gommer (le béton revient avec le fondu)
-  hero.addEventListener("pointerleave", () => { pointer.x = null; pointer.y = null; pointer.sx = null; pointer.sy = null; });
+  hero.addEventListener("pointerleave", onLeave);
   concreteImg.addEventListener("load", drawConcrete);
   addEventListener("resize", resize);
   resize();
