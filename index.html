@@ -237,6 +237,16 @@ body:before{z-index:-1}
 .fv-hint{position:absolute;left:4vw;bottom:24px;font:600 11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#888}
 @media(max-width:800px){.fv-info{top:auto;bottom:4vh;left:5vw;right:5vw;width:auto}.fv-title{font-size:44px}}
 
+
+/* À propos : les mots passent du gris au noir pendant la descente */
+.intro{display:block;border-top:1px solid var(--line);padding:78px 0 0}
+.intro-head{margin-bottom:0}
+.intro-scroll{position:relative;height:260vh}
+.intro-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:70px 0 40px;max-width:1180px}
+.intro-words{font-size:clamp(20px,2.3vw,36px);line-height:1.18;letter-spacing:-.035em;margin:0 0 .55em;font-weight:500}
+.intro-words .w{color:rgba(17,17,17,.3);transition:none}
+.intro-sticky .signature{font:10px 'DM Mono',monospace;color:#66655e;text-transform:uppercase;letter-spacing:.08em;margin-top:18px}
+@media(prefers-reduced-motion:reduce){.intro-scroll{height:auto}.intro-sticky{position:relative;height:auto;padding:40px 0}.intro-words .w{color:#111}}
 </style>
 </head>
 <body>
@@ -256,7 +266,7 @@ body:before{z-index:-1}
 </div>
 </section>
 
-<section class="intro" id="demarche"><div><div class="eyebrow">02 / Ma démarche</div><h2>Du bitume<br>à <span class="tape-highlight tape-second" data-tape>vos histoires.</span></h2></div><div class="intro-copy"><p>Je m'appelle Timéo. Depuis des heures passées à arpenter les rues, j'ai appris à observer la lumière, anticiper un geste et saisir un instant sans le figer. C'est cette passion pour les scènes spontanées qui a construit mon regard.</p><p>Aujourd'hui, j'ouvre mon objectif aux particuliers et aux événements : portraits, couples, soirées, anniversaires et mariages civils. Je débute cette activité de prestation, avec l'envie de raconter vos moments avec la même attention que je porte à la rue.</p><p>Mon approche est simple : pas de poses rigides ni de sourires forcés. Je vous guide quand il le faut, puis je laisse de la place à ce qui se passe naturellement. Vous profitez du moment ; je m'occupe d'en garder une trace sincère.</p><div class="signature">Lumière naturelle · Discrétion · Images sur le vif</div></div></section>
+<section class="intro" id="demarche"><div class="intro-head"><div><div class="eyebrow">02 / Ma démarche</div><h2>Du bitume<br>à <span class="tape-highlight tape-second" data-tape>vos histoires.</span></h2></div></div><div class="intro-scroll" id="introScroll"><div class="intro-sticky"><p class="intro-words"><span class="w">Je</span> <span class="w">m'appelle</span> <span class="w">Timéo.</span> <span class="w">Depuis</span> <span class="w">des</span> <span class="w">heures</span> <span class="w">passées</span> <span class="w">à</span> <span class="w">arpenter</span> <span class="w">les</span> <span class="w">rues,</span> <span class="w">j'ai</span> <span class="w">appris</span> <span class="w">à</span> <span class="w">observer</span> <span class="w">la</span> <span class="w">lumière,</span> <span class="w">anticiper</span> <span class="w">un</span> <span class="w">geste</span> <span class="w">et</span> <span class="w">saisir</span> <span class="w">un</span> <span class="w">instant</span> <span class="w">sans</span> <span class="w">le</span> <span class="w">figer.</span> <span class="w">C'est</span> <span class="w">cette</span> <span class="w">passion</span> <span class="w">pour</span> <span class="w">les</span> <span class="w">scènes</span> <span class="w">spontanées</span> <span class="w">qui</span> <span class="w">a</span> <span class="w">construit</span> <span class="w">mon</span> <span class="w">regard.</span></p><p class="intro-words"><span class="w">Aujourd'hui,</span> <span class="w">j'ouvre</span> <span class="w">mon</span> <span class="w">objectif</span> <span class="w">aux</span> <span class="w">particuliers</span> <span class="w">et</span> <span class="w">aux</span> <span class="w">événements</span> <span class="w">:</span> <span class="w">portraits,</span> <span class="w">couples,</span> <span class="w">soirées,</span> <span class="w">anniversaires</span> <span class="w">et</span> <span class="w">mariages</span> <span class="w">civils.</span> <span class="w">Je</span> <span class="w">débute</span> <span class="w">cette</span> <span class="w">activité</span> <span class="w">de</span> <span class="w">prestation,</span> <span class="w">avec</span> <span class="w">l'envie</span> <span class="w">de</span> <span class="w">raconter</span> <span class="w">vos</span> <span class="w">moments</span> <span class="w">avec</span> <span class="w">la</span> <span class="w">même</span> <span class="w">attention</span> <span class="w">que</span> <span class="w">je</span> <span class="w">porte</span> <span class="w">à</span> <span class="w">la</span> <span class="w">rue.</span></p><p class="intro-words"><span class="w">Mon</span> <span class="w">approche</span> <span class="w">est</span> <span class="w">simple</span> <span class="w">:</span> <span class="w">pas</span> <span class="w">de</span> <span class="w">poses</span> <span class="w">rigides</span> <span class="w">ni</span> <span class="w">de</span> <span class="w">sourires</span> <span class="w">forcés.</span> <span class="w">Je</span> <span class="w">vous</span> <span class="w">guide</span> <span class="w">quand</span> <span class="w">il</span> <span class="w">le</span> <span class="w">faut,</span> <span class="w">puis</span> <span class="w">je</span> <span class="w">laisse</span> <span class="w">de</span> <span class="w">la</span> <span class="w">place</span> <span class="w">à</span> <span class="w">ce</span> <span class="w">qui</span> <span class="w">se</span> <span class="w">passe</span> <span class="w">naturellement.</span> <span class="w">Vous</span> <span class="w">profitez</span> <span class="w">du</span> <span class="w">moment</span> <span class="w">;</span> <span class="w">je</span> <span class="w">m'occupe</span> <span class="w">d'en</span> <span class="w">garder</span> <span class="w">une</span> <span class="w">trace</span> <span class="w">sincère.</span></p><div class="signature">Lumière naturelle · Discrétion · Images sur le vif</div></div></div></section>
 <section class="services" id="prestations"><div class="services-top"><div><div class="eyebrow">03 / Ce que je propose</div><h2>Vos moments,<br>sans mode d'emploi.</h2></div><div class="mono">Trois formats pour commencer</div></div>
 <div class="services-grid">
 <article class="service"><div class="service-index">01 — PORTRAIT / COUPLE</div><h3>Séance en extérieur</h3><p>1h30 en ville, dans un lieu qui vous ressemble. Une séance détendue pour obtenir des photos naturelles, seul ou à deux.</p><div class="service-tag">Lumière naturelle · 1h30</div></article>
@@ -975,6 +985,32 @@ form.addEventListener("submit",async event=>{
     if (e.key === "ArrowRight") stepPhoto(1);
     if (e.key === "ArrowLeft") stepPhoto(-1);
   });
+})();
+</script>
+<script>
+/* À propos : mots allumés au fil du scroll */
+(function introWords(){
+  const sec = document.getElementById("introScroll");
+  if (!sec) return;
+  const words = [...sec.querySelectorAll(".w")];
+  const N = words.length;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  let ticking = false;
+  function update(){
+    ticking = false;
+    const r = sec.getBoundingClientRect();
+    const range = Math.max(1, r.height - innerHeight);
+    const p = clamp(-r.top / range, 0, 1);
+    const k = p * N * 1.25;
+    for (let i = 0; i < N; i++) {
+      const a = clamp((k - i) / 4, 0, 1);
+      words[i].style.color = "rgba(17,17,17," + (0.3 + 0.7 * a).toFixed(3) + ")";
+    }
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
 })();
 </script>
 </body></html>
