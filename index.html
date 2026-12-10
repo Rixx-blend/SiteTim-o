@@ -195,25 +195,47 @@ body:before{z-index:-1}
 .hero-white *{color:#fff!important;opacity:1!important;transform:none!important;filter:none!important}
 .hero-white i{color:var(--rust)!important}
 
-/* Bande de film : photos qui défilent, légère courbure */
-.film{position:relative;margin:0 -5vw;background:#0d0d0d;padding:34px 0;overflow:hidden;user-select:none;isolation:isolate}
-.film:before,.film:after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,#f1eee6 0 14px,transparent 14px 34px);opacity:.92;pointer-events:none}
-.film:before{top:10px}.film:after{bottom:10px}
-.film-track{position:relative;height:250px;margin:0}
-.film-frame{position:absolute;top:15px;left:0;width:300px;will-change:transform;transform-origin:50% 50%}
+/* Bande de film : fixée à l'écran, défile puis se fige quand le blanc arrive */
+.film-wrap{position:relative;height:240vh;margin:0 -5vw}
+.film-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;isolation:isolate}
+.film{position:relative;width:100%;height:318px;background:#0d0d0d;overflow:hidden;user-select:none}
+.film-holes{position:absolute;inset:0;pointer-events:none}
+.film-hole{position:absolute;left:0;width:14px;height:12px;border-radius:2px;background:#f1eee6;will-change:transform}
+.film-track{position:absolute;left:0;right:0;top:34px;height:250px}
+.film-frame{position:absolute;top:15px;left:0;width:300px;will-change:transform;cursor:zoom-in}
 .film-frame img{display:block;width:100%;height:190px;object-fit:cover;filter:grayscale(.15) contrast(1.03);pointer-events:none}
 .film-meta{display:flex;justify-content:space-between;gap:10px;font:9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#cfc9b8;padding:7px 1px 0}
 @media(max-width:800px){.film-frame{width:230px}.film-frame img{height:150px}}
-@media(prefers-reduced-motion:reduce){.film-frame{will-change:auto}}
 
-/* Rideau blanc : monte au scroll puis affiche le nom */
-.curtain{position:relative;height:240vh;margin:0 -5vw}
-.curtain-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.curtain-panel{position:absolute;inset:0;background:#fbfbf9;clip-path:inset(100% 0 0 0);will-change:clip-path}
-.curtain-title{position:relative;z-index:1;margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(64px,15vw,240px);line-height:.86;letter-spacing:-.06em;color:#0d0d0d;text-align:center;opacity:0;transform:translateY(40px)}
+/* Rideau blanc : monte depuis le bas avec un bord fondu, puis affiche le nom */
+.curtain-panel{position:absolute;left:0;right:0;top:-120px;bottom:-120px;background:linear-gradient(to bottom,rgba(251,251,249,0) 0,#fbfbf9 120px);will-change:transform;z-index:1}
+.curtain-title{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(64px,15vw,240px);line-height:.86;letter-spacing:-.06em;color:#0d0d0d;text-align:center;opacity:0;pointer-events:none}
 .curtain-title span{display:block}
 .curtain-title i{color:var(--rust);font-style:normal}
-@media(prefers-reduced-motion:reduce){.curtain{height:auto}.curtain-sticky{position:relative;height:70vh}}
+@media(prefers-reduced-motion:reduce){.film-wrap{height:auto}.film-sticky{position:relative;height:auto;padding:40px 0}.curtain-panel{display:none}.curtain-title{position:relative;padding:90px 0;opacity:1}}
+
+/* Vue agrandie d'une photo : l'image s'agrandit, le texte apparaît */
+.film-view{position:fixed;inset:0;z-index:2000;background:#f4f3ef;opacity:0;pointer-events:none;transition:opacity .45s ease;font-family:'Space Grotesk',sans-serif;color:#111}
+.film-view.is-open{opacity:1;pointer-events:auto}
+.fv-close{position:absolute;top:22px;left:4vw;border:0;background:none;padding:6px 0;font:600 12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#111;cursor:pointer}
+.fv-count{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:600 12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#777}
+.fv-img{position:fixed;overflow:hidden;background:#d9d6cc;transition:left .9s cubic-bezier(.2,.8,.2,1),top .9s cubic-bezier(.2,.8,.2,1),width .9s cubic-bezier(.2,.8,.2,1),height .9s cubic-bezier(.2,.8,.2,1)}
+.fv-img img{display:block;width:100%;height:100%;object-fit:cover}
+.fv-info{position:absolute;top:96px;right:4vw;width:34vw}
+.fv-info>*{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.film-view.is-open .fv-info>:nth-child(1){opacity:1;transform:none;transition-delay:.45s}
+.film-view.is-open .fv-info>:nth-child(2){opacity:1;transform:none;transition-delay:.53s}
+.film-view.is-open .fv-info>:nth-child(3){opacity:1;transform:none;transition-delay:.61s}
+.film-view.is-open .fv-info>:nth-child(4){opacity:1;transform:none;transition-delay:.7s}
+.fv-eyebrow{font:600 11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#777;margin:0}
+.fv-title{font-size:clamp(40px,5vw,84px);line-height:.95;letter-spacing:-.05em;margin:16px 0 26px;font-weight:500}
+.fv-meta{display:grid;gap:7px;margin:0 0 24px;padding:14px 0;border-top:1px solid #1111}
+.fv-meta div{display:flex;gap:18px;font-size:14px}
+.fv-meta dt{width:70px;color:#777}
+.fv-meta dd{margin:0}
+.fv-text{font-size:17px;line-height:1.5;margin:0;max-width:480px}
+@media(max-width:800px){.fv-info{top:auto;bottom:4vh;left:5vw;right:5vw;width:auto}.fv-title{font-size:44px}}
+
 </style>
 </head>
 <body>
@@ -222,12 +244,13 @@ body:before{z-index:-1}
 <header class="topbar"><a class="brand" href="#accueil">TM<i>.</i></a><nav><a href="#prestations">Prestations</a><a href="#demarche">Ma démarche</a><a class="nav-cta" href="#contact">Me contacter ↗</a></nav></header>
 <main id="accueil">
 <section class="hero"><div class="hero-stage" aria-hidden="true"><img class="hero-reveal" src="images/%23streetphotography%20%23bnwphotography%20%23nycstreets%20%23blackandwhite%20%23streetphoto.webp" alt=""><canvas class="hero-erase" id="heroErase"></canvas></div><div><div class="eyebrow">Photographe · Regard urbain · Instants réels</div><h1><span>Timéo</span><span>Massot<i style="color:var(--rust);font-style:normal">.</i></span></h1></div><div class="hero-note"><strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>Des images vivantes, spontanées et sincères. Je photographie ce qui se passe, pas ce qu'on vous demande de jouer.</div></section>
-<section class="film" aria-label="Bande de photos">
-<div class="film-track" id="filmTrack" aria-hidden="true"></div>
-</section>
-<section class="curtain" id="curtain" aria-label="Timéo Massot">
-<div class="curtain-sticky">
-<div class="curtain-panel" id="curtainPanel"></div>
+<section class="film-wrap" id="filmWrap" aria-label="Bande de photos">
+<div class="film-sticky">
+<div class="film" id="film">
+<div class="film-holes" id="filmHoles" aria-hidden="true"></div>
+<div class="film-track" id="filmTrack"></div>
+</div>
+<div class="curtain-panel" id="curtainPanel" aria-hidden="true"></div>
 <h2 class="curtain-title" id="curtainTitle"><span>Timéo</span><span>Massot<i>.</i></span></h2>
 </div>
 </section>
@@ -676,22 +699,33 @@ form.addEventListener("submit",async event=>{
 })();
 </script>
 <script>
-/* Bande de film : défilement en boucle avec une légère courbure */
+/* Bande de film, rideau blanc et vue agrandie */
 (function filmStrip(){
+  const wrap = document.getElementById("filmWrap");
   const track = document.getElementById("filmTrack");
-  if (!track) return;
-  // Photos de la bande : ajoute les tiennes dans images/ et liste-les ici
-  const photos = [
-    { src: "images/%23streetphotography%20%23bnwphotography%20%23nycstreets%20%23blackandwhite%20%23streetphoto.webp", meta: "TM 400 · 01A", cap: "Rue" },
-    { src: "images/852679210_17970238218175007_5150743255253273492_n.webp", meta: "TM 400 · 02A", cap: "Instant" }
-  ];
-  const COUNT = 16;      // nombre de cadres dans la boucle
-  const GAP = 24;        // espace entre cadres (px)
-  const SPEED = 38;      // défilement (px par seconde)
-  const CURVE = 26;      // courbure : décalage vertical au bord (px)
-  const TILT = 3.5;      // inclinaison au bord (degrés)
-  const SHRINK = 0.05;   // léger rétrécissement au bord
+  const holesBox = document.getElementById("filmHoles");
+  const panel = document.getElementById("curtainPanel");
+  const title = document.getElementById("curtainTitle");
+  if (!wrap || !track || !holesBox || !panel || !title) return;
 
+  // Photos : ajoute les tiennes dans images/ et adapte les textes
+  const photos = [
+    { src: "images/%23streetphotography%20%23bnwphotography%20%23nycstreets%20%23blackandwhite%20%23streetphoto.webp", meta: "TM 400 · 01A", cap: "Rue", title: "Rue", kind: "Street", year: "2026", text: "Texte de présentation de la photo à remplacer." },
+    { src: "images/852679210_17970238218175007_5150743255253273492_n.webp", meta: "TM 400 · 02A", cap: "Instant", title: "Instant", kind: "Instant", year: "2026", text: "Texte de présentation de la photo à remplacer." }
+  ];
+
+  const COUNT = 16;      // cadres dans la boucle
+  const GAP = 24;        // espace entre cadres (px)
+  const SPEED = 38;      // défilement (px/s)
+  const CURVE = 40;      // courbure : décalage vertical au bord (px)
+  const TILT = 4;        // inclinaison au bord (degrés)
+  const SHRINK = 0.06;   // léger rétrécissement au bord
+  const HN = 160;        // perforations par rangée
+  const HOLE_TOP = 10, HOLE_BOTTOM = 296;
+
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Cadres
   for (let i = 0; i < COUNT; i++) {
     const p = photos[i % photos.length];
     const f = document.createElement("div");
@@ -700,47 +734,85 @@ form.addEventListener("submit",async event=>{
     track.appendChild(f);
   }
   const frames = [...track.children];
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let fw = 300, step = 324, total = COUNT * step;
-  let offset = 0, last = performance.now(), raf = 0, running = false, paused = false;
+
+  // Perforations : deux rangées qui suivent la courbure
+  const holes = [];
+  for (let i = 0; i < HN; i++) {
+    for (const top of [HOLE_TOP, HOLE_BOTTOM]) {
+      const h = document.createElement("div");
+      h.className = "film-hole";
+      h.style.top = top + "px";
+      holesBox.appendChild(h);
+      holes.push({ el: h, i });
+    }
+  }
+
+  let fw = 300, step = 324, total = COUNT * step, pitch = total / HN;
+  let offset = 0, last = performance.now(), raf = 0, running = false;
+  let frozen = false, viewOpen = false;
+  const mod = (a, n) => ((a % n) + n) % n;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   function measure() {
     fw = frames[0].offsetWidth || 300;
     step = fw + GAP;
     total = COUNT * step;
+    pitch = total / HN;
     place();
   }
 
   function place() {
-    const vw = track.clientWidth;
-    const half = vw / 2 || 1;
+    const vw = track.clientWidth || 1;
+    const half = vw / 2;
     for (const f of frames) {
       const i = frames.indexOf(f);
-      // position en boucle, de -fw (sorti à gauche) à total-fw (sorti à droite)
-      const x = (((i * step - offset) % total) + total) % total - fw;
-      const u = Math.max(-1.1, Math.min(1.1, (x + fw / 2 - half) / half));
+      const x = mod(i * step - offset, total) - fw;
+      const u = clamp((x + fw / 2 - half) / half, -1.1, 1.1);
       const y = CURVE * u * u;
       const r = TILT * u;
       const s = 1 - SHRINK * u * u;
       f.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + r.toFixed(2) + "deg) scale(" + s.toFixed(3) + ")";
+    }
+    for (const h of holes) {
+      const x = mod(h.i * pitch - offset, total) - 14;
+      const u = clamp((x + 7 - half) / half, -1.1, 1.1);
+      const y = CURVE * u * u;
+      h.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
     }
   }
 
   function tick(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (!paused) offset = (offset + SPEED * dt) % total;
+    // La bande défile, sauf quand le blanc la recouvre ou qu'une photo est ouverte
+    if (!frozen && !viewOpen) offset = (offset + SPEED * dt) % total;
     place();
     raf = requestAnimationFrame(tick);
   }
 
-  measure();
-  addEventListener("resize", measure);
+  // Rideau : progression liée au scroll
+  let ticking = false;
+  function updateCurtain() {
+    ticking = false;
+    const r = wrap.getBoundingClientRect();
+    const range = Math.max(1, r.height - innerHeight);
+    const p = clamp(-r.top / range, 0, 1);
+    frozen = p > 0;
+    const reveal = Math.min(1, p / 0.6);
+    panel.style.transform = "translate3d(0," + ((1 - reveal) * (innerHeight + 120)).toFixed(1) + "px,0)";
+    const t = clamp((p - 0.62) / 0.24, 0, 1);
+    title.style.opacity = t.toFixed(3);
+    title.style.transform = "translateY(" + ((1 - t) * 40).toFixed(1) + "px)";
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateCurtain); }
+  }
 
-  track.addEventListener("pointerenter", () => { paused = true; });
-  track.addEventListener("pointerleave", () => { paused = false; });
-
-  if (!reduce) {
+  if (reduce) {
+    panel.style.display = "none";
+    title.style.opacity = "1";
+    title.style.transform = "none";
+  } else {
     new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !running) {
         running = true; last = performance.now();
@@ -748,39 +820,82 @@ form.addEventListener("submit",async event=>{
       } else if (!entry.isIntersecting && running) {
         running = false; cancelAnimationFrame(raf);
       }
-    }).observe(track);
+    }).observe(wrap);
   }
-})();
-</script>
-<script>
-/* Rideau blanc : progression liée au scroll */
-(function curtain(){
-  const sec = document.getElementById("curtain");
-  const panel = document.getElementById("curtainPanel");
-  const title = document.getElementById("curtainTitle");
-  if (!sec || !panel || !title) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    panel.style.clipPath = "none";
-    title.style.opacity = "1";
-    title.style.transform = "none";
-    return;
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", () => { measure(); updateCurtain(); });
+  measure();
+  updateCurtain();
+
+  // Vue agrandie
+  const view = document.createElement("div");
+  view.className = "film-view";
+  view.setAttribute("role", "dialog");
+  view.setAttribute("aria-modal", "true");
+  view.setAttribute("aria-label", "Photographie");
+  view.innerHTML = '<button class="fv-close" type="button">Fermer</button><div class="fv-count"></div><div class="fv-img"><img alt=""></div><div class="fv-info"><p class="fv-eyebrow"></p><h3 class="fv-title"></h3><dl class="fv-meta"><div><dt>Type</dt><dd class="fv-kind"></dd></div><div><dt>Année</dt><dd class="fv-year"></dd></div></dl><p class="fv-text"></p></div>';
+  document.body.appendChild(view);
+  const fvImg = view.querySelector(".fv-img");
+  const fvPic = view.querySelector(".fv-img img");
+  let fromEl = null;
+
+  function setRect(r) {
+    fvImg.style.left = r.left + "px";
+    fvImg.style.top = r.top + "px";
+    fvImg.style.width = r.width + "px";
+    fvImg.style.height = r.height + "px";
   }
-  let ticking = false;
-  function update(){
-    ticking = false;
-    const r = sec.getBoundingClientRect();
-    const range = Math.max(1, r.height - innerHeight);
-    const p = Math.min(1, Math.max(0, -r.top / range));
-    // le blanc monte jusqu'à tout couvrir, puis le nom apparaît
-    const reveal = Math.min(1, p / 0.65);
-    panel.style.clipPath = "inset(" + ((1 - reveal) * 100).toFixed(2) + "% 0 0 0)";
-    const t = Math.min(1, Math.max(0, (p - 0.6) / 0.25));
-    title.style.opacity = t.toFixed(3);
-    title.style.transform = "translateY(" + ((1 - t) * 40).toFixed(1) + "px)";
+  function targetRect() {
+    const vw = innerWidth, vh = innerHeight;
+    if (vw <= 800) {
+      const w = vw * 0.9;
+      return { left: vw * 0.05, top: 64, width: w, height: Math.min(vh * 0.48, w * 1.1) };
+    }
+    const width = vw * 0.56;
+    return { left: vw * 0.04, top: 96, width, height: Math.min(vh - 190, width * 0.72) };
   }
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update);
-  update();
+
+  function openView(idx, el) {
+    const p = photos[idx];
+    fromEl = el;
+    viewOpen = true;
+    fvPic.src = p.src;
+    view.querySelector(".fv-count").textContent = "Image " + String(idx + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
+    view.querySelector(".fv-eyebrow").textContent = p.cap;
+    view.querySelector(".fv-title").textContent = p.title;
+    view.querySelector(".fv-kind").textContent = p.kind;
+    view.querySelector(".fv-year").textContent = p.year;
+    view.querySelector(".fv-text").textContent = p.text;
+    const r0 = el.getBoundingClientRect();
+    fvImg.style.transition = "none";
+    setRect({ left: r0.left, top: r0.top, width: r0.width, height: r0.height });
+    fvImg.getBoundingClientRect();
+    fvImg.style.transition = "";
+    document.body.style.overflow = "hidden";
+    view.classList.add("is-open");
+    setRect(targetRect());
+    view.querySelector(".fv-close").focus({ preventScroll: true });
+  }
+
+  function closeView() {
+    if (!viewOpen) return;
+    viewOpen = false;
+    view.classList.remove("is-open");
+    if (fromEl) {
+      const r = fromEl.getBoundingClientRect();
+      setRect({ left: r.left, top: r.top, width: r.width, height: r.height });
+    }
+    document.body.style.overflow = "";
+  }
+
+  track.addEventListener("click", e => {
+    const f = e.target.closest(".film-frame");
+    if (!f || viewOpen) return;
+    openView(frames.indexOf(f) % photos.length, f.querySelector("img"));
+  });
+  view.querySelector(".fv-close").addEventListener("click", closeView);
+  view.addEventListener("click", e => { if (e.target === view) closeView(); });
+  addEventListener("keydown", e => { if (e.key === "Escape") closeView(); });
 })();
 </script>
 </body></html>
