@@ -511,13 +511,15 @@ form.addEventListener("submit",async event=>{
 
   const easeInOut = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
 
-  // Taille du pinceau au cours de sa vie : gonfle, tient, puis disparaît
+  // Taille du pinceau au cours de sa vie : gonfle, tient, puis disparaît.
+  // Durée de vie courte (LIFE s) pour que le béton revienne vite après le passage.
+  const LIFE = 2.6;
   function radius(p) {
     const a = p.age;
-    if (a < 2) return p.base * (1 + easeInOut(a / 2));
-    if (a < 3) return p.base * 2;
-    const t = Math.min(1, (a - 3) / 4);
-    return p.base * 2 * (1 - Math.pow(t, 4));
+    if (a < 0.4) return p.base * (1 + easeInOut(a / 0.4));
+    if (a < 0.8) return p.base * 2;
+    const t = Math.min(1, (a - 0.8) / (LIFE - 0.8));
+    return p.base * 2 * (1 - Math.pow(t, 3));
   }
 
   function drawConcrete() {
@@ -552,13 +554,14 @@ form.addEventListener("submit",async event=>{
       pointer.sy += (pointer.y - pointer.sy) * 0.1;
       const diff = Math.hypot(pointer.x - pointer.sx, pointer.y - pointer.sy);
       if (diff > 0.01) {
-        particles.push({ x: pointer.sx, y: pointer.sy, base: Math.max(12, diff * 1.6), age: 0 });
+        // Pinceau plafonné : rayon de base 8 à 22 px (rayon max ≈ 2x)
+        particles.push({ x: pointer.sx, y: pointer.sy, base: Math.min(22, Math.max(8, diff * 0.5)), age: 0 });
       }
     }
 
     for (let i = particles.length - 1; i >= 0; i--) {
       particles[i].age += dt;
-      if (particles[i].age >= 7) particles.splice(i, 1);
+      if (particles[i].age >= LIFE) particles.splice(i, 1);
     }
 
     // 1) on repose le béton, 2) on le gomme là où passent les particules
@@ -593,6 +596,8 @@ form.addEventListener("submit",async event=>{
 
   hero.addEventListener("pointermove", onMove, { passive: true });
   hero.addEventListener("pointerdown", onMove, { passive: true });
+  // Curseur sorti du hero : on arrête de gommer (le béton revient avec le fondu)
+  hero.addEventListener("pointerleave", () => { pointer.x = null; pointer.y = null; pointer.sx = null; pointer.sy = null; });
   concreteImg.addEventListener("load", drawConcrete);
   addEventListener("resize", resize);
   resize();
