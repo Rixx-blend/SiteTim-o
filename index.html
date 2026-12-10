@@ -190,6 +190,10 @@ body:before{z-index:-1}
 .hero-stage{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .hero-reveal{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:grayscale(.2) contrast(1.05)}
 .hero-erase{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* Calque du texte en blanc, révélé par le même masque que le béton */
+.hero>.hero-white{position:absolute!important;inset:0;margin:0!important;z-index:2;pointer-events:none;background:none;color:#fff;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:1!important;transform:none!important;filter:none!important}
+.hero-white *{color:#fff!important;opacity:1!important;transform:none!important;filter:none!important}
+.hero-white i{color:var(--rust)!important}
 </style>
 </head>
 <body>
@@ -505,14 +509,28 @@ form.addEventListener("submit",async event=>{
   concreteImg.src = "images/photo-1750056661679-11e45b745e31.avif";
   const concrete = document.createElement("canvas");
   const cctx = concrete.getContext("2d");
-  // Masque de révélation : son opacité = quantité de béton gommé.
-  // Il se referme en fondu continu, donc pas de points qui rétrécissent.
+  // Masque de révélation : son opacité = quantité de béton gommé (fondu continu)
   const mask = document.createElement("canvas");
   const mctx = mask.getContext("2d");
+
+  // Calque du texte en blanc, masqué par la même zone révélée
+  const overlay = hero.cloneNode(true);
+  overlay.classList.add("hero-white");
+  overlay.setAttribute("aria-hidden", "true");
+  overlay.querySelector(".hero-stage")?.remove();
+  overlay.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+  hero.appendChild(overlay);
+  const small = document.createElement("canvas");
+  const sctx = small.getContext("2d");
+  let lastMask = "";
+
   const pointer = { x: null, y: null, sx: null, sy: null, px: null, py: null };
-  const BRUSH = 26;   // rayon du pinceau (px CSS)
-  const FADE = 1.8;   // vitesse de refermeture (plus grand = plus rapide)
-  const SMOOTH = 0.3; // lissage du curseur (0 = figé, 1 = brut)
+  const BRUSH_MIN = 10;   // rayon minimum (px CSS), pinceau lent
+  const BRUSH_MAX = 34;   // rayon maximum, pinceau rapide
+  const SPEED_K = 0.02;   // rayon = vitesse (px/s) x SPEED_K
+  const FADE = 1.8;       // vitesse de refermeture (plus grand = plus rapide)
+  const SMOOTH = 0.3;     // lissage du curseur
+  let radius = BRUSH_MIN;
   let W = 1, H = 1, dpr = 1, rafId = 0, running = false, last = 0;
 
   function drawConcrete() {
@@ -536,7 +554,19 @@ form.addEventListener("submit",async event=>{
     concrete.height = canvas.height;
     mask.width = canvas.width;
     mask.height = canvas.height;
+    small.width = Math.max(1, Math.round(W / 3));
+    small.height = Math.max(1, Math.round(H / 3));
     drawConcrete();
+  }
+
+  function updateTextMask() {
+    sctx.clearRect(0, 0, small.width, small.height);
+    sctx.drawImage(mask, 0, 0, small.width, small.height);
+    const url = small.toDataURL();
+    if (url !== lastMask) {
+      lastMask = url;
+      overlay.style.webkitMaskImage = overlay.style.maskImage = "url(" + url + ")";
+    }
   }
 
   function frame(now) {
@@ -548,23 +578,27 @@ form.addEventListener("submit",async event=>{
       pointer.sy += (pointer.y - pointer.sy) * SMOOTH;
     }
 
-    // 1) Le masque se referme doucement (fondu exponentiel, indépendant de la vitesse)
+    // 1) Le masque se referme doucement (fondu exponentiel)
     mctx.setTransform(1, 0, 0, 1, 0, 0);
     mctx.globalCompositeOperation = "destination-out";
     mctx.fillStyle = "rgba(0,0,0," + (1 - Math.exp(-FADE * dt)) + ")";
     mctx.fillRect(0, 0, mask.width, mask.height);
 
-    // 2) Trait continu entre la position précédente et la nouvelle, avec bord doux
+    // 2) Trait continu avec bord doux ; taille du pinceau selon la vitesse
     if (pointer.x !== null && pointer.sx !== null) {
       if (pointer.px !== null) {
+        const speed = Math.hypot(pointer.sx - pointer.px, pointer.sy - pointer.py) / Math.max(dt, 0.001);
+        const target = Math.min(BRUSH_MAX, Math.max(BRUSH_MIN, speed * SPEED_K));
+        radius += (target - radius) * 0.2;
+
         mctx.globalCompositeOperation = "source-over";
         mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         mctx.strokeStyle = "#000";
         mctx.lineCap = "round";
         mctx.lineJoin = "round";
-        mctx.lineWidth = BRUSH * 2;
+        mctx.lineWidth = radius * 2;
         mctx.shadowColor = "#000";
-        mctx.shadowBlur = BRUSH * 0.6 * dpr;
+        mctx.shadowBlur = radius * 0.6 * dpr;
         mctx.beginPath();
         mctx.moveTo(pointer.px, pointer.py);
         mctx.lineTo(pointer.sx, pointer.sy);
@@ -583,6 +617,9 @@ form.addEventListener("submit",async event=>{
     ctx.globalCompositeOperation = "destination-out";
     ctx.drawImage(mask, 0, 0);
     ctx.globalCompositeOperation = "source-over";
+
+    // 4) Le texte devient blanc exactement là où le béton a été gommé
+    updateTextMask();
 
     rafId = requestAnimationFrame(frame);
   }
