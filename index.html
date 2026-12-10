@@ -205,6 +205,15 @@ body:before{z-index:-1}
 .film-meta{display:flex;justify-content:space-between;gap:10px;font:9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#cfc9b8;padding:7px 1px 0}
 @media(max-width:800px){.film-frame{width:230px}.film-frame img{height:150px}}
 @media(prefers-reduced-motion:reduce){.film-frame{will-change:auto}}
+
+/* Rideau blanc : monte au scroll puis affiche le nom */
+.curtain{position:relative;height:240vh;margin:0 -5vw}
+.curtain-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.curtain-panel{position:absolute;inset:0;background:#fbfbf9;clip-path:inset(100% 0 0 0);will-change:clip-path}
+.curtain-title{position:relative;z-index:1;margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(64px,15vw,240px);line-height:.86;letter-spacing:-.06em;color:#0d0d0d;text-align:center;opacity:0;transform:translateY(40px)}
+.curtain-title span{display:block}
+.curtain-title i{color:var(--rust);font-style:normal}
+@media(prefers-reduced-motion:reduce){.curtain{height:auto}.curtain-sticky{position:relative;height:70vh}}
 </style>
 </head>
 <body>
@@ -216,15 +225,13 @@ body:before{z-index:-1}
 <section class="film" aria-label="Bande de photos">
 <div class="film-track" id="filmTrack" aria-hidden="true"></div>
 </section>
-<section aria-label="Galerie street photography"><div class="section-head"><p class="mono">01 / Mon regard en images</p><p class="mono">Street photography · Sélection personnelle</p></div>
-<div class="gallery-viewport" id="galleryViewport" aria-label="Galerie défilante, faites glisser pour explorer"><div class="wall">
-<article class="poster" style="--tilt:-2.2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Architecture urbaine et lumière de fin de journée"><div class="poster-caption"><span>Lumière urbaine</span><span>01</span></div></div></article>
-<article class="poster" style="--tilt:1.8deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=900&q=85" alt="Rue et circulation dans une grande ville"><div class="poster-caption"><span>Dans le mouvement</span><span>02</span></div></div></article>
-<article class="poster" style="--tilt:-1.3deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=900&q=85" alt="Perspective de bâtiments et rue urbaine"><div class="poster-caption"><span>Béton & lignes</span><span>03</span></div></div></article>
-<article class="poster" style="--tilt:1.5deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1518391846015-55a9cc003b25?auto=format&fit=crop&w=900&q=85" alt="Scène de rue avec silhouettes et architecture"><div class="poster-caption"><span>Silhouettes</span><span>04</span></div></div></article>
-<article class="poster" style="--tilt:-2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=85" alt="Rue urbaine bordée de gratte-ciel"><div class="poster-caption"><span>Heure bleue</span><span>05</span></div></div></article>
-<article class="poster" style="--tilt:2.1deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=900&q=85" alt="Architecture contemporaine et lignes géométriques"><div class="poster-caption"><span>Instants de ville</span><span>06</span></div></div></article>
-</div></div><p class="gallery-note">FAITES GLISSER LES PHOTOS POUR EXPLORER LA SÉLECTION</p></section>
+<section class="curtain" id="curtain" aria-label="Timéo Massot">
+<div class="curtain-sticky">
+<div class="curtain-panel" id="curtainPanel"></div>
+<h2 class="curtain-title" id="curtainTitle"><span>Timéo</span><span>Massot<i>.</i></span></h2>
+</div>
+</section>
+
 <section class="intro" id="demarche"><div><div class="eyebrow">02 / Ma démarche</div><h2>Du bitume<br>à <span class="tape-highlight tape-second" data-tape>vos histoires.</span></h2></div><div class="intro-copy"><p>Je m'appelle Timéo. Depuis des heures passées à arpenter les rues, j'ai appris à observer la lumière, anticiper un geste et saisir un instant sans le figer. C'est cette passion pour les scènes spontanées qui a construit mon regard.</p><p>Aujourd'hui, j'ouvre mon objectif aux particuliers et aux événements : portraits, couples, soirées, anniversaires et mariages civils. Je débute cette activité de prestation, avec l'envie de raconter vos moments avec la même attention que je porte à la rue.</p><p>Mon approche est simple : pas de poses rigides ni de sourires forcés. Je vous guide quand il le faut, puis je laisse de la place à ce qui se passe naturellement. Vous profitez du moment ; je m'occupe d'en garder une trace sincère.</p><div class="signature">Lumière naturelle · Discrétion · Images sur le vif</div></div></section>
 <section class="services" id="prestations"><div class="services-top"><div><div class="eyebrow">03 / Ce que je propose</div><h2>Vos moments,<br>sans mode d'emploi.</h2></div><div class="mono">Trois formats pour commencer</div></div>
 <div class="services-grid">
@@ -743,6 +750,37 @@ form.addEventListener("submit",async event=>{
       }
     }).observe(track);
   }
+})();
+</script>
+<script>
+/* Rideau blanc : progression liée au scroll */
+(function curtain(){
+  const sec = document.getElementById("curtain");
+  const panel = document.getElementById("curtainPanel");
+  const title = document.getElementById("curtainTitle");
+  if (!sec || !panel || !title) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    panel.style.clipPath = "none";
+    title.style.opacity = "1";
+    title.style.transform = "none";
+    return;
+  }
+  let ticking = false;
+  function update(){
+    ticking = false;
+    const r = sec.getBoundingClientRect();
+    const range = Math.max(1, r.height - innerHeight);
+    const p = Math.min(1, Math.max(0, -r.top / range));
+    // le blanc monte jusqu'à tout couvrir, puis le nom apparaît
+    const reveal = Math.min(1, p / 0.65);
+    panel.style.clipPath = "inset(" + ((1 - reveal) * 100).toFixed(2) + "% 0 0 0)";
+    const t = Math.min(1, Math.max(0, (p - 0.6) / 0.25));
+    title.style.opacity = t.toFixed(3);
+    title.style.transform = "translateY(" + ((1 - t) * 40).toFixed(1) + "px)";
+  }
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener("resize", update);
+  update();
 })();
 </script>
 </body></html>
