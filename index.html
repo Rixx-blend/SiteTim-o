@@ -194,6 +194,17 @@ body:before{z-index:-1}
 .hero>.hero-white{position:absolute!important;inset:0;margin:0!important;z-index:2;pointer-events:none;background:none;color:#fff;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;opacity:1!important;transform:none!important;filter:none!important}
 .hero-white *{color:#fff!important;opacity:1!important;transform:none!important;filter:none!important}
 .hero-white i{color:var(--rust)!important}
+
+/* Bande de film : photos qui défilent, légère courbure */
+.film{position:relative;margin:0 -5vw;background:#0d0d0d;padding:34px 0;overflow:hidden;user-select:none;isolation:isolate}
+.film:before,.film:after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,#f1eee6 0 14px,transparent 14px 34px);opacity:.92;pointer-events:none}
+.film:before{top:10px}.film:after{bottom:10px}
+.film-track{position:relative;height:250px;margin:0}
+.film-frame{position:absolute;top:15px;left:0;width:300px;will-change:transform;transform-origin:50% 50%}
+.film-frame img{display:block;width:100%;height:190px;object-fit:cover;filter:grayscale(.15) contrast(1.03);pointer-events:none}
+.film-meta{display:flex;justify-content:space-between;gap:10px;font:9px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.08em;color:#cfc9b8;padding:7px 1px 0}
+@media(max-width:800px){.film-frame{width:230px}.film-frame img{height:150px}}
+@media(prefers-reduced-motion:reduce){.film-frame{will-change:auto}}
 </style>
 </head>
 <body>
@@ -202,6 +213,9 @@ body:before{z-index:-1}
 <header class="topbar"><a class="brand" href="#accueil">TM<i>.</i></a><nav><a href="#prestations">Prestations</a><a href="#demarche">Ma démarche</a><a class="nav-cta" href="#contact">Me contacter ↗</a></nav></header>
 <main id="accueil">
 <section class="hero"><div class="hero-stage" aria-hidden="true"><img class="hero-reveal" src="images/%23streetphotography%20%23bnwphotography%20%23nycstreets%20%23blackandwhite%20%23streetphoto.webp" alt=""><canvas class="hero-erase" id="heroErase"></canvas></div><div><div class="eyebrow">Photographe · Regard urbain · Instants réels</div><h1><span>Timéo</span><span>Massot<i style="color:var(--rust);font-style:normal">.</i></span></h1></div><div class="hero-note"><strong><span class="tape-highlight tape-first" data-tape>Pas besoin de jouer un rôle.</span></strong>Des images vivantes, spontanées et sincères. Je photographie ce qui se passe, pas ce qu'on vous demande de jouer.</div></section>
+<section class="film" aria-label="Bande de photos">
+<div class="film-track" id="filmTrack" aria-hidden="true"></div>
+</section>
 <section aria-label="Galerie street photography"><div class="section-head"><p class="mono">01 / Mon regard en images</p><p class="mono">Street photography · Sélection personnelle</p></div>
 <div class="gallery-viewport" id="galleryViewport" aria-label="Galerie défilante, faites glisser pour explorer"><div class="wall">
 <article class="poster" style="--tilt:-2.2deg"><div class="poster-sheet"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=900&q=85" alt="Architecture urbaine et lumière de fin de journée"><div class="poster-caption"><span>Lumière urbaine</span><span>01</span></div></div></article>
@@ -652,6 +666,83 @@ form.addEventListener("submit",async event=>{
       running = false; cancelAnimationFrame(rafId);
     }
   }).observe(hero);
+})();
+</script>
+<script>
+/* Bande de film : défilement en boucle avec une légère courbure */
+(function filmStrip(){
+  const track = document.getElementById("filmTrack");
+  if (!track) return;
+  // Photos de la bande : ajoute les tiennes dans images/ et liste-les ici
+  const photos = [
+    { src: "images/%23streetphotography%20%23bnwphotography%20%23nycstreets%20%23blackandwhite%20%23streetphoto.webp", meta: "TM 400 · 01A", cap: "Rue" },
+    { src: "images/852679210_17970238218175007_5150743255253273492_n.webp", meta: "TM 400 · 02A", cap: "Instant" }
+  ];
+  const COUNT = 16;      // nombre de cadres dans la boucle
+  const GAP = 24;        // espace entre cadres (px)
+  const SPEED = 38;      // défilement (px par seconde)
+  const CURVE = 26;      // courbure : décalage vertical au bord (px)
+  const TILT = 3.5;      // inclinaison au bord (degrés)
+  const SHRINK = 0.05;   // léger rétrécissement au bord
+
+  for (let i = 0; i < COUNT; i++) {
+    const p = photos[i % photos.length];
+    const f = document.createElement("div");
+    f.className = "film-frame";
+    f.innerHTML = '<img src="' + p.src + '" alt="" loading="lazy"><div class="film-meta"><span>' + p.meta + '</span><span>' + p.cap + '</span></div>';
+    track.appendChild(f);
+  }
+  const frames = [...track.children];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let fw = 300, step = 324, total = COUNT * step;
+  let offset = 0, last = performance.now(), raf = 0, running = false, paused = false;
+
+  function measure() {
+    fw = frames[0].offsetWidth || 300;
+    step = fw + GAP;
+    total = COUNT * step;
+    place();
+  }
+
+  function place() {
+    const vw = track.clientWidth;
+    const half = vw / 2 || 1;
+    for (const f of frames) {
+      const i = frames.indexOf(f);
+      // position en boucle, de -fw (sorti à gauche) à total-fw (sorti à droite)
+      const x = (((i * step - offset) % total) + total) % total - fw;
+      const u = Math.max(-1.1, Math.min(1.1, (x + fw / 2 - half) / half));
+      const y = CURVE * u * u;
+      const r = TILT * u;
+      const s = 1 - SHRINK * u * u;
+      f.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + r.toFixed(2) + "deg) scale(" + s.toFixed(3) + ")";
+    }
+  }
+
+  function tick(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if (!paused) offset = (offset + SPEED * dt) % total;
+    place();
+    raf = requestAnimationFrame(tick);
+  }
+
+  measure();
+  addEventListener("resize", measure);
+
+  track.addEventListener("pointerenter", () => { paused = true; });
+  track.addEventListener("pointerleave", () => { paused = false; });
+
+  if (!reduce) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) {
+        running = true; last = performance.now();
+        raf = requestAnimationFrame(tick);
+      } else if (!entry.isIntersecting && running) {
+        running = false; cancelAnimationFrame(raf);
+      }
+    }).observe(track);
+  }
 })();
 </script>
 </body></html>
