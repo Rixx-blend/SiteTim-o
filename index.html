@@ -198,7 +198,7 @@ body:before{z-index:-1}
 /* Bande de film : fixée à l'écran, défile puis se fige quand le blanc arrive */
 .film-wrap{position:relative;height:240vh;margin:0 -5vw}
 .film-sticky{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;isolation:isolate}
-.film{position:relative;width:100%;height:318px;background:#0d0d0d;overflow:hidden;user-select:none}
+.film{position:relative;width:100%;height:358px;background:#0d0d0d;overflow:hidden;user-select:none}
 .film-holes{position:absolute;inset:0;pointer-events:none}
 .film-hole{position:absolute;left:0;width:14px;height:12px;border-radius:2px;background:#f1eee6;will-change:transform}
 .film-track{position:absolute;left:0;right:0;top:34px;height:250px}
@@ -215,7 +215,7 @@ body:before{z-index:-1}
 @media(prefers-reduced-motion:reduce){.film-wrap{height:auto}.film-sticky{position:relative;height:auto;padding:40px 0}.curtain-panel{display:none}.curtain-title{position:relative;padding:90px 0;opacity:1}}
 
 /* Vue agrandie d'une photo : l'image s'agrandit, le texte apparaît */
-.film-view{position:fixed;inset:0;z-index:2000;background:#f4f3ef;opacity:0;pointer-events:none;transition:opacity .45s ease;font-family:'Space Grotesk',sans-serif;color:#111}
+.film-view{position:fixed;inset:0;z-index:2000;background:#f4f3ef;opacity:0;pointer-events:none;touch-action:pan-y;transition:opacity .45s ease;font-family:'Space Grotesk',sans-serif;color:#111}
 .film-view.is-open{opacity:1;pointer-events:auto}
 .fv-close{position:absolute;top:22px;left:4vw;border:0;background:none;padding:6px 0;font:600 12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#111;cursor:pointer}
 .fv-count{position:absolute;top:22px;left:50%;transform:translateX(-50%);font:600 12px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#777}
@@ -234,6 +234,7 @@ body:before{z-index:-1}
 .fv-meta dt{width:70px;color:#777}
 .fv-meta dd{margin:0}
 .fv-text{font-size:17px;line-height:1.5;margin:0;max-width:480px}
+.fv-hint{position:absolute;left:4vw;bottom:24px;font:600 11px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#888}
 @media(max-width:800px){.fv-info{top:auto;bottom:4vh;left:5vw;right:5vw;width:auto}.fv-title{font-size:44px}}
 
 </style>
@@ -702,11 +703,12 @@ form.addEventListener("submit",async event=>{
 /* Bande de film, rideau blanc et vue agrandie */
 (function filmStrip(){
   const wrap = document.getElementById("filmWrap");
+  const film = document.getElementById("film");
   const track = document.getElementById("filmTrack");
   const holesBox = document.getElementById("filmHoles");
   const panel = document.getElementById("curtainPanel");
   const title = document.getElementById("curtainTitle");
-  if (!wrap || !track || !holesBox || !panel || !title) return;
+  if (!wrap || !film || !track || !holesBox || !panel || !title) return;
 
   // Photos : ajoute les tiennes dans images/ et adapte les textes
   const photos = [
@@ -720,10 +722,13 @@ form.addEventListener("submit",async event=>{
   const CURVE = 40;      // courbure : décalage vertical au bord (px)
   const TILT = 4;        // inclinaison au bord (degrés)
   const SHRINK = 0.06;   // léger rétrécissement au bord
+  const BAND = 318;      // hauteur de la bande sombre
   const HN = 160;        // perforations par rangée
   const HOLE_TOP = 10, HOLE_BOTTOM = 296;
 
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mod = (a, n) => ((a % n) + n) % n;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
   // Cadres
   for (let i = 0; i < COUNT; i++) {
@@ -750,28 +755,40 @@ form.addEventListener("submit",async event=>{
   let fw = 300, step = 324, total = COUNT * step, pitch = total / HN;
   let offset = 0, last = performance.now(), raf = 0, running = false;
   let frozen = false, viewOpen = false;
-  const mod = (a, n) => ((a % n) + n) % n;
-  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+  // Fond sombre de la bande : un polygone qui suit exactement la même courbe
+  function bandClip() {
+    const W = film.clientWidth || 1, half = W / 2, N = 80;
+    const top = [], bot = [];
+    for (let k = 0; k <= N; k++) {
+      const x = W * k / N;
+      const u = (x - half) / half;
+      const y = CURVE * u * u;
+      top.push(x.toFixed(1) + "px " + y.toFixed(1) + "px");
+      bot.push(x.toFixed(1) + "px " + (y + BAND).toFixed(1) + "px");
+    }
+    film.style.clipPath = "polygon(" + top.join(",") + "," + bot.reverse().join(",") + ")";
+  }
 
   function measure() {
     fw = frames[0].offsetWidth || 300;
     step = fw + GAP;
     total = COUNT * step;
     pitch = total / HN;
+    bandClip();
     place();
   }
 
   function place() {
     const vw = track.clientWidth || 1;
     const half = vw / 2;
-    for (const f of frames) {
-      const i = frames.indexOf(f);
+    for (let i = 0; i < frames.length; i++) {
       const x = mod(i * step - offset, total) - fw;
       const u = clamp((x + fw / 2 - half) / half, -1.1, 1.1);
       const y = CURVE * u * u;
       const r = TILT * u;
       const s = 1 - SHRINK * u * u;
-      f.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + r.toFixed(2) + "deg) scale(" + s.toFixed(3) + ")";
+      frames[i].style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0) rotate(" + r.toFixed(2) + "deg) scale(" + s.toFixed(3) + ")";
     }
     for (const h of holes) {
       const x = mod(h.i * pitch - offset, total) - 14;
@@ -827,18 +844,31 @@ form.addEventListener("submit",async event=>{
   measure();
   updateCurtain();
 
-  // Vue agrandie
+  // ---- Vue agrandie ----
   const view = document.createElement("div");
   view.className = "film-view";
   view.setAttribute("role", "dialog");
   view.setAttribute("aria-modal", "true");
   view.setAttribute("aria-label", "Photographie");
-  view.innerHTML = '<button class="fv-close" type="button">Fermer</button><div class="fv-count"></div><div class="fv-img"><img alt=""></div><div class="fv-info"><p class="fv-eyebrow"></p><h3 class="fv-title"></h3><dl class="fv-meta"><div><dt>Type</dt><dd class="fv-kind"></dd></div><div><dt>Année</dt><dd class="fv-year"></dd></div></dl><p class="fv-text"></p></div>';
+  view.innerHTML = '<button class="fv-close" type="button">Fermer</button><div class="fv-count"></div><div class="fv-img"><img alt=""></div><div class="fv-info"><p class="fv-eyebrow"></p><h3 class="fv-title"></h3><dl class="fv-meta"><div><dt>Type</dt><dd class="fv-kind"></dd></div><div><dt>Année</dt><dd class="fv-year"></dd></div></dl><p class="fv-text"></p></div><div class="fv-hint">Reste appuyé et glisse pour voir les autres photos</div>';
   document.body.appendChild(view);
   const fvImg = view.querySelector(".fv-img");
   const fvPic = view.querySelector(".fv-img img");
-  let fromEl = null;
+  const TR_RECT = "left .9s cubic-bezier(.2,.8,.2,1), top .9s cubic-bezier(.2,.8,.2,1), width .9s cubic-bezier(.2,.8,.2,1), height .9s cubic-bezier(.2,.8,.2,1)";
+  const TR_ALL = TR_RECT + ", transform .42s cubic-bezier(.2,.8,.2,1)";
+  let fromEl = null, fvIndex = 0, dragging = false, dragStart = 0, dragDx = 0, moved = false, animating = false;
 
+  function fill(idx) {
+    const p = photos[idx];
+    fvIndex = idx;
+    fvPic.src = p.src;
+    view.querySelector(".fv-count").textContent = "Image " + String(idx + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
+    view.querySelector(".fv-eyebrow").textContent = p.cap;
+    view.querySelector(".fv-title").textContent = p.title;
+    view.querySelector(".fv-kind").textContent = p.kind;
+    view.querySelector(".fv-year").textContent = p.year;
+    view.querySelector(".fv-text").textContent = p.text;
+  }
   function setRect(r) {
     fvImg.style.left = r.left + "px";
     fvImg.style.top = r.top + "px";
@@ -856,21 +886,15 @@ form.addEventListener("submit",async event=>{
   }
 
   function openView(idx, el) {
-    const p = photos[idx];
     fromEl = el;
     viewOpen = true;
-    fvPic.src = p.src;
-    view.querySelector(".fv-count").textContent = "Image " + String(idx + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
-    view.querySelector(".fv-eyebrow").textContent = p.cap;
-    view.querySelector(".fv-title").textContent = p.title;
-    view.querySelector(".fv-kind").textContent = p.kind;
-    view.querySelector(".fv-year").textContent = p.year;
-    view.querySelector(".fv-text").textContent = p.text;
+    fill(idx);
     const r0 = el.getBoundingClientRect();
     fvImg.style.transition = "none";
+    fvImg.style.transform = "translateX(0px)";
     setRect({ left: r0.left, top: r0.top, width: r0.width, height: r0.height });
     fvImg.getBoundingClientRect();
-    fvImg.style.transition = "";
+    fvImg.style.transition = TR_ALL;
     document.body.style.overflow = "hidden";
     view.classList.add("is-open");
     setRect(targetRect());
@@ -881,6 +905,8 @@ form.addEventListener("submit",async event=>{
     if (!viewOpen) return;
     viewOpen = false;
     view.classList.remove("is-open");
+    fvImg.style.transition = TR_ALL;
+    fvImg.style.transform = "translateX(0px)";
     if (fromEl) {
       const r = fromEl.getBoundingClientRect();
       setRect({ left: r.left, top: r.top, width: r.width, height: r.height });
@@ -888,14 +914,67 @@ form.addEventListener("submit",async event=>{
     document.body.style.overflow = "";
   }
 
+  // Passe à la photo suivante (dir = 1) ou précédente (dir = -1) avec un glissement
+  function stepPhoto(dir) {
+    if (animating || !viewOpen) return;
+    animating = true;
+    const w = innerWidth;
+    fvImg.style.transition = "transform .38s cubic-bezier(.2,.8,.2,1)";
+    fvImg.style.transform = "translateX(" + (-dir * w) + "px)";
+    setTimeout(() => {
+      fill((fvIndex + dir + photos.length) % photos.length);
+      fvImg.style.transition = "none";
+      fvImg.style.transform = "translateX(" + (dir * w) + "px)";
+      fvImg.getBoundingClientRect();
+      fvImg.style.transition = TR_ALL;
+      fvImg.style.transform = "translateX(0px)";
+      setTimeout(() => { animating = false; }, 420);
+    }, 380);
+  }
+
+  // Appui maintenu + glissement : la photo suit le doigt / la souris
+  view.addEventListener("pointerdown", e => {
+    if (!viewOpen || animating || e.target.closest("button")) return;
+    dragging = true; moved = false; dragStart = e.clientX; dragDx = 0;
+    fvImg.style.transition = "none";
+    if (view.setPointerCapture) view.setPointerCapture(e.pointerId);
+  });
+  view.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    dragDx = e.clientX - dragStart;
+    if (Math.abs(dragDx) > 6) moved = true;
+    fvImg.style.transform = "translateX(" + dragDx.toFixed(1) + "px)";
+  });
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    const th = Math.min(120, innerWidth * 0.12);
+    if (Math.abs(dragDx) > th) {
+      stepPhoto(dragDx < 0 ? 1 : -1);
+    } else {
+      fvImg.style.transition = TR_ALL;
+      fvImg.style.transform = "translateX(0px)";
+    }
+  }
+  view.addEventListener("pointerup", endDrag);
+  view.addEventListener("pointercancel", endDrag);
+
   track.addEventListener("click", e => {
     const f = e.target.closest(".film-frame");
     if (!f || viewOpen) return;
     openView(frames.indexOf(f) % photos.length, f.querySelector("img"));
   });
   view.querySelector(".fv-close").addEventListener("click", closeView);
-  view.addEventListener("click", e => { if (e.target === view) closeView(); });
-  addEventListener("keydown", e => { if (e.key === "Escape") closeView(); });
+  view.addEventListener("click", e => {
+    if (moved) { moved = false; return; }   // un glissement n'est pas un clic
+    if (e.target === view) closeView();
+  });
+  addEventListener("keydown", e => {
+    if (!viewOpen) return;
+    if (e.key === "Escape") closeView();
+    if (e.key === "ArrowRight") stepPhoto(1);
+    if (e.key === "ArrowLeft") stepPhoto(-1);
+  });
 })();
 </script>
 </body></html>
